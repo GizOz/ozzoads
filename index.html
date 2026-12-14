@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Meta Pixel Code (раскомментируйте и вставьте ваш PIXEL_ID перед запуском рекламы)
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -19,10 +19,13 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('init', '2146363812610985');
     fbq('track', 'PageView');
   </script>
-  -->
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2146363812610985&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 
   <style>
     :root {
@@ -850,6 +853,11 @@
 
     const directWaBtn = document.getElementById('direct-wa-btn');
     directWaBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Здравствуйте! Хочу обсудить запуск рекламы с Ozzo Ads.')}`;
+    directWaBtn.addEventListener('click', function() {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: 'Direct WhatsApp Click' });
+      }
+    });
 
     function selectPackage(pkgText) {
       const taskField = document.getElementById('task');
