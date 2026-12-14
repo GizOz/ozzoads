@@ -1,50 +1,15 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ozzo Ads — Стратегия, PPC и таргетированная реклама в Израиле</title>
-  <meta name="description" content="Я — основательница Ozzo Ads. Лично выстраиваю рекламную стратегию, настраиваю таргет и PPC в Израиле для сферы услуг, семинаров и курсов. Прозрачные тарифы в ₪." />
-
-  <!-- Подключение шрифта Inter -->
+  <meta name="description" content="Личный запуск рекламы, PPC и стратегия привлечения заявок для услуг, семинаров и курсов в Израиле на иврите, английском, русском или любом нужном языке." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Подключение Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              bg: '#F7F8FA',
-              navy: '#112240',
-              navyLight: '#1D355E',
-              coral: '#FF5A36',
-              coralHover: '#E64825',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!--
-  ===========================================================================
-  НАСТРОЙКА ДЛЯ ВЛАДЕЛЬЦА САЙТА (ПЕРЕД ЗАГРУЗКОЙ НА CLOUDFLARE PAGES):
-  1. Укажите ваш израильский номер WhatsApp в формате 9725XXXXXXXX (без + и пробелов)
-     в переменной CONFIG.WHATSAPP_PHONE в теге <script> внизу страницы.
-  2. Если вы уже создали Meta Pixel (Dataset ID), вставьте его в CONFIG.META_PIXEL_ID
-     или замените YOUR_PIXEL_ID_HERE в коде пикселя ниже и раскомментируйте скрипт.
-  ===========================================================================
-  -->
-
-  <!-- Meta Pixel Code (Раскомментируйте блок ниже и вставьте ваш Pixel ID)
+  <!-- Meta Pixel Code (раскомментируйте и вставьте ваш PIXEL_ID перед запуском рекламы)
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -54,1046 +19,902 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'YOUR_PIXEL_ID_HERE');
+    fbq('init', 'YOUR_PIXEL_ID');
     fbq('track', 'PageView');
   </script>
   -->
-</head>
-<body class="bg-[#F7F8FA] text-[#112240] font-sans antialiased selection:bg-[#FF5A36] selection:text-white">
 
-  <!-- ==================== 1. STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Логотип OZZO ADS (Inline SVG) -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none" aria-label="Ozzo Ads — На главную">
-        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" rx="12" fill="#112240"/>
-          <!-- Геометрическая стрелка вверх / кнопка запуска -->
-          <path d="M24 10L36 33L24 27.5L12 33L24 10Z" fill="#F7F8FA"/>
-          <path d="M24 17.5L32.5 34L24 29.8L15.5 34L24 17.5Z" fill="#FF5A36"/>
-          <path d="M21 22.5L28 26.5L21 30.5V22.5Z" fill="#F7F8FA"/>
-        </svg>
-        <div class="flex flex-col">
-          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#112240] leading-none">OZZO ADS</span>
-          <span class="text-[11px] font-medium text-slate-500 mt-1 hidden sm:block">Стратегия, PPC и Paid Media • Израиль</span>
-        </div>
+  <style>
+    :root {
+      --navy: #112240;
+      --navy-light: #1a3158;
+      --bg: #F7F8FA;
+      --white: #FFFFFF;
+      --coral: #FF5A36;
+      --coral-hover: #e54825;
+      --text: #112240;
+      --muted: #526077;
+      --border: #E2E7F0;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(17, 34, 64, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--coral);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(255, 90, 54, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--navy);
+    }
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: var(--navy);
+    }
+    h1 span { color: var(--coral); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .hero-points div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 90, 54, 0.12);
+      color: var(--coral);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 20px 44px rgba(17, 34, 64, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9FB0CC;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-card h3 {
+      font-size: 22px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .hero-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #E6ECF5;
+    }
+    .hero-list li strong { color: var(--white); }
+    .hero-card-note {
+      font-size: 12.5px;
+      color: #9FB0CC;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .section-tag {
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* 2 Niches Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .card-top-bar {
+      width: 44px;
+      height: 4px;
+      background: var(--coral);
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+    .card h3 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    /* 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--coral);
+    }
+    .popular-pill {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .price-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .price-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .price-amount {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .price-amount span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 26px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .exclusion-banner {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    /* Lead Form Section */
+    .lead-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .lead-box h2 { color: var(--white); }
+    .lead-box p { color: #C6D2E3; font-size: 15.5px; margin-bottom: 20px; }
+    .form-card {
+      background: var(--white);
+      color: var(--text);
+      padding: 28px;
+      border-radius: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--coral);
+      background: var(--white);
+    }
+    .result-panel {
+      display: none;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .result-panel h4 {
+      color: #166534;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+    .result-panel p {
+      color: #15803D;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-inner a {
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Privacy Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 34, 64, 0.6);
+      z-index: 100;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal {
+      background: var(--white);
+      max-width: 560px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin-bottom: 12px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two-col, .steps-grid, .pricing-grid, .lead-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .lead-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L21 19H16.5L12 10.8L7.5 19H3L12 3Z" fill="#F7F8FA"/>
+            <path d="M10 12.5L16.5 16L10 19.5V12.5Z" fill="#FF5A36"/>
+          </svg>
+        </span>
+        OZZO ADS
       </a>
 
-      <!-- Навигация для десктопа -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#niches" class="hover:text-[#112240] transition-colors">Чем я помогаю</a>
-        <a href="#process" class="hover:text-[#112240] transition-colors">Как я работаю</a>
-        <a href="#pricing" class="hover:text-[#112240] transition-colors">Тарифы</a>
-        <a href="#faq" class="hover:text-[#112240] transition-colors">Частые вопросы</a>
+      <nav class="nav-links">
+        <a href="#niches">С чем я помогаю</a>
+        <a href="#process">Как я работаю</a>
+        <a href="#pricing">Форматы и тарифы</a>
       </nav>
 
-      <!-- Действия в шапке -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a
-          href="#lead-form"
-          data-wa-quick="Здравствуйте! Хочу обсудить продвижение и рекламу для моего проекта в Израиле."
-          class="wa-direct-link hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] hover:bg-slate-100 text-xs sm:text-sm font-semibold text-[#112240] transition-colors"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          WhatsApp
-        </a>
-        <a
-          href="#lead-form"
-          class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-[#FF5A36] hover:bg-[#E64825] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-[#FF5A36]/20 transition-all"
-        >
-          Обсудить проект
-        </a>
-      </div>
+      <a href="#contact" class="btn btn-primary btn-sm">Обсудить проект</a>
     </div>
   </header>
 
-  <main>
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <!-- Бейдж -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] shadow-2xs mb-6">
-            <span class="w-2 h-2 rounded-full bg-[#FF5A36]"></span>
-            <span class="text-xs sm:text-sm font-semibold text-[#112240]">Digital-маркетинг, стратегия и PPC в Израиле 🇮🇱</span>
-          </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Digital-маркетинг и Paid Media в Израиле
+        </div>
+        <h1>Стратегия, PPC и таргетированная реклама <span>под ключ</span></h1>
+        <p class="hero-sub">
+          Я — основательница Ozzo Ads. Помогаю сфере услуг, малым бизнесам и организаторам семинаров/курсов в Израиле выстраивать платный трафик и получать целевые заявки на иврите, английском, русском или любом нужном языке под вашу аудиторию.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Оставить заявку на разбор</a>
+          <a href="#pricing" class="btn btn-secondary">Посмотреть тарифы</a>
+        </div>
+        <div class="hero-points">
+          <div><span class="check-circle">✓</span> Реклама на иврите, английском, русском и др.</div>
+          <div><span class="check-circle">✓</span> Работаете напрямую со мной</div>
+          <div><span class="check-circle">✓</span> Бюджет остаётся в вашем кабинете</div>
+        </div>
+      </div>
 
-          <!-- Главный заголовок -->
-          <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#112240] tracking-tight leading-[1.15]">
-            Системный поток заявок из платной рекламы —
-            <span class="text-[#FF5A36]">без агентской переплаты</span> и слива бюджета
-          </h1>
+      <div class="hero-card">
+        <div class="hero-card-label">Фокус на результат</div>
+        <h3>Что вы получаете в работе со мной</h3>
+        <ul class="hero-list">
+          <li>
+            <span class="check-circle">1</span>
+            <div><strong>Аудит и рекламная стратегия:</strong> анализирую рынок, нахожу точки потери заявок и формирую план продвижения.</div>
+          </li>
+          <li>
+            <span class="check-circle">2</span>
+            <div><strong>Настройка PPC и таргета на языке клиента:</strong> креативы и объявления на иврите, английском, русском или другом нужном языке, пиксель и запуск кампаний.</div>
+          </li>
+          <li>
+            <span class="check-circle">3</span>
+            <div><strong>Личное ведение на старте:</strong> первый месяц плотно сопровождаю и оптимизирую связки после запуска.</div>
+          </li>
+        </ul>
+        <div class="hero-card-note">
+          *Рекламный бюджет и домен оплачиваются отдельно напрямую вами — без скрытых комиссий.
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Подзаголовок от первого лица -->
-          <p class="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl">
-            Я — основательница <strong class="font-semibold text-[#112240]">Ozzo Ads</strong>. Опираюсь на реальный опыт работы с израильским рынком: лично выстраиваю рекламную стратегию, настраиваю таргет и PPC (Paid Media) и довожу связки до целевых обращений.
+  <!-- Niches -->
+  <section id="niches">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Направления</div>
+        <h2>С чем я помогаю</h2>
+        <p class="section-desc">
+          Я сфокусировалась на двух направлениях на израильском рынке, где точная рекламная стратегия и трафик на языке вашей целевой аудитории дают самый быстрый и измеримый отклик.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-top-bar"></div>
+          <h3>Лидогенерация для сферы услуг</h3>
+          <p>
+            Когда клиенты нужны стабильно, а случайные клики только съедают бюджет. Выстраиваю рекламные связки в Meta и PPC на иврите, английском или русском, которые приводят целевые обращения в WhatsApp или через форму заявки.
           </p>
-
-          <!-- Две главные кнопки -->
-          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-            <a
-              href="#pricing"
-              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#FF5A36] hover:bg-[#E64825] text-white font-bold text-base shadow-lg shadow-[#FF5A36]/25 transition-all"
-            >
-              Выбрать формат старта
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-
-            <button
-              type="button"
-              onclick="openQuickLeadModal('Нужна консультация')"
-              class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-[#112240] border border-[#E2E8F0] font-bold text-base shadow-2xs transition-all cursor-pointer"
-            >
-              <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-              Написать в WhatsApp
-            </button>
+          <div class="tag-list">
+            <span class="tag">Клиники и эстетика</span>
+            <span class="tag">Бьюти-сфера</span>
+            <span class="tag">Частные специалисты</span>
+            <span class="tag">Ремонт и сервис</span>
+            <span class="tag">Локальный рынок Израиля 🇮🇱</span>
           </div>
         </div>
 
-        <!-- Плашка доверия / ключевые преимущества -->
-        <div class="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-[#112240]/5 text-[#112240] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-            </div>
-            <div>
-              <p class="font-bold text-sm sm:text-base text-[#112240]">Работа напрямую со мной</p>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Без посредников, потоковых стажёров и глухих телефонов</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-[#FF5A36]/10 text-[#FF5A36] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div>
-              <p class="font-bold text-sm sm:text-base text-[#112240]">Опыт рынка Израиля</p>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Понимаю специфику местной аудитории и конкуренцию</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#E2E8F0] flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
-            <div>
-              <p class="font-bold text-sm sm:text-base text-[#112240]">Прозрачная аналитика и пиксель</p>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Считаем реальную стоимость заявки, а не просто охваты</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. NICHE FOCUS SECTION ==================== -->
-    <section id="niches" class="py-14 sm:py-20 bg-white border-y border-[#E2E8F0]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 sm:mb-12">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5A36]">Фокус и экспертиза</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#112240] tracking-tight">
-            С чем я помогаю
-          </h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600">
-            В работе на израильском рынке я сосредоточилась на двух направлениях, где платный трафик приносит самый понятный и измеримый результат.
+        <div class="card">
+          <div class="card-top-bar"></div>
+          <h3>Продвижение семинаров и курсов</h3>
+          <p>
+            Когда до старта потока, воркшопа или живого мероприятия мало времени. Настраиваю таргетированную рекламу на языке ваших участников под конкретные даты набора, тестирую офферы и контролирую стоимость регистрации.
           </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <!-- Карточка 1: Сфера услуг -->
-          <div class="rounded-2xl bg-[#F7F8FA] p-6 sm:p-8 border border-[#E2E8F0] flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#112240] text-white mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#112240]">
-                Лидогенерация для сферы услуг и малого бизнеса
-              </h3>
-              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                Клиники, бьюти-сфера, ремонт, частные специалисты, консалтинг и локальный бизнес в Израиле. Я выстраиваю рекламную связку так, чтобы вы получали стабильный поток обращений в WhatsApp и через форму.
-              </p>
-
-              <ul class="mt-5 space-y-2.5 text-sm text-[#112240]">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Отсекаю нецелевые клики с помощью точного гео- и интересового таргетинга</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Настраиваю быстрый переход клиента в диалог WhatsApp или заявку</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Контролирую стоимость обращения и корректирую ставки без пауз</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-[#E2E8F0]">
-              <button
-                type="button"
-                onclick="selectNicheAndScroll('Услуги / малый бизнес')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-[#112240] hover:text-[#FF5A36] transition-colors cursor-pointer"
-              >
-                Обсудить привлечение клиентов для услуг
-                <span>→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Карточка 2: Семинары и курсы -->
-          <div class="rounded-2xl bg-[#F7F8FA] p-6 sm:p-8 border border-[#E2E8F0] flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FF5A36] text-white mb-5">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-[#112240]">
-                Продвижение семинаров, воркшопов и курсов
-              </h3>
-              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                Набор участников на потоки, вебинары и офлайн/онлайн-мероприятия под конкретные даты. Когда сроки ограничены, важно быстро протестировать офферы и контролировать цену каждой регистрации.
-              </p>
-
-              <ul class="mt-5 space-y-2.5 text-sm text-[#112240]">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Быстрый запуск рекламных кампаний под жёсткие дедлайны набора</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Тестирование нескольких связок и креативов для снижения цены лида</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold mt-0.5">✓</span>
-                  <span>Ретаргетинг на тех, кто заинтересовался программой, но не оставил заявку</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="mt-7 pt-5 border-t border-[#E2E8F0]">
-              <button
-                type="button"
-                onclick="selectNicheAndScroll('Семинар или курс')"
-                class="inline-flex items-center gap-2 text-sm font-bold text-[#112240] hover:text-[#FF5A36] transition-colors cursor-pointer"
-              >
-                Обсудить набор на семинар или курс
-                <span>→</span>
-              </button>
-            </div>
+          <div class="tag-list">
+            <span class="tag">Офлайн-семинары</span>
+            <span class="tag">Онлайн-курсы и потоки</span>
+            <span class="tag">Воркшопы и интенсивы</span>
+            <span class="tag">Экспертные вебинары</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================== 4. PROCESS SECTION ==================== -->
-    <section id="process" class="py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 sm:mb-12">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5A36]">Понятный алгоритм</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#112240] tracking-tight">
-            Как я работаю — 3 понятных шага
-          </h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600">
-            Никаких затянутых брифов и сложных отчётов ради отчётов. Вы на каждом этапе видите, что сделано и как окупается бюджет.
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Процесс</div>
+        <h2>Как я работаю</h2>
+        <p class="section-desc">
+          Без лишней воды и передачи задачи стажёрам — я лично веду проект от первого разбора до стабильных заявок.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="card">
+          <div class="step-num">01</div>
+          <h3>Аудит и стратегия</h3>
+          <p>Разбираю текущую воронку, предложение, аудитории и прошлые запуски. Определяю язык коммуникации, где теряются клиенты и как выгоднее запускаться.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">02</div>
+          <h3>Сборка связки и запуск</h3>
+          <p>Готовлю рекламные креативы и тексты на нужном языке (иврит, английский, русский и др.), настраиваю пиксель и цели конверсий, собираю кампании и запускаю трафик.</p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">03</div>
+          <h3>Месяц ведения и оптимизации</h3>
+          <p>После запуска отслеживаю стоимость заявки, отключаю слабые объявления, докручиваю связки и масштабирую то, что приносит клиентов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Тарифы</div>
+        <h2>Прозрачные форматы работы</h2>
+        <p class="section-desc">
+          Выберите комфортный шаг старта — от экспресс-аудита текущей рекламы до запуска под ключ с моим сопровождением.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plan 1 -->
+        <div class="price-card">
+          <div>
+            <div class="price-title">Разбор и стратегия</div>
+            <div class="price-sub">Check & Plan — диагностика перед запуском</div>
+            <div class="price-amount">500 ₪ <span>/ разово</span></div>
+            <ul class="price-features">
+              <li><span class="check-circle">✓</span> Аудит текущей страницы и оффера</li>
+              <li><span class="check-circle">✓</span> Проверка рекламного кабинета и пикселя</li>
+              <li><span class="check-circle">✓</span> Поиск точек потери заявок</li>
+              <li><span class="check-circle">✓</span> Пошаговый план запуска и доработок</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="selectPackage('Разбор и стратегия (500 ₪)')">
+            Выбрать разбор
+          </button>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="price-card featured">
+          <div class="popular-pill">Оптимальный старт</div>
+          <div>
+            <div class="price-title">Быстрый старт + 1-й месяц</div>
+            <div class="price-sub">Запуск под ключ и личное сопровождение</div>
+            <div class="price-amount">1 000 ₪ <span>/ старт + 1 мес.</span></div>
+            <ul class="price-features">
+              <li><span class="check-circle">✓</span> Рекламная стратегия под вашу нишу</li>
+              <li><span class="check-circle">✓</span> Креативы и тексты на нужном языке (עברית / EN / RU и др.)</li>
+              <li><span class="check-circle">✓</span> Настройка пикселя, целей и кампаний</li>
+              <li><span class="check-circle">✓</span> <strong>1 месяц личного ведения</strong> после запуска</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="selectPackage('Быстрый старт + 1-й месяц (1 000 ₪)')">
+            Запустить проект
+          </button>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="price-card">
+          <div>
+            <div class="price-title">Ежемесячное ведение PPC</div>
+            <div class="price-sub">Системный рост со второго месяца</div>
+            <div class="price-amount">1 500 ₪ <span>/ мес.</span></div>
+            <ul class="price-features">
+              <li><span class="check-circle">✓</span> Регулярная оптимизация рекламных кампаний</li>
+              <li><span class="check-circle">✓</span> Тестирование новых креативов и гипотез</li>
+              <li><span class="check-circle">✓</span> Контроль стоимости лида / регистрации</li>
+              <li><span class="check-circle">✓</span> Масштабирование рабочих связок</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="selectPackage('Ежемесячное ведение PPC (1 500 ₪/мес.)')">
+            Подключить ведение
+          </button>
+        </div>
+      </div>
+
+      <div class="exclusion-banner">
+        <strong>Важное условие:</strong> домен и бюджет на рекламу оплачиваются отдельно напрямую вами в ваших аккаунтах — без посредников и наценок.
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Lead Capture -->
+  <section id="contact">
+    <div class="container">
+      <div class="lead-box">
+        <div>
+          <div class="section-tag">Связаться со мной</div>
+          <h2>Обсудим ваш проект в Израиле</h2>
+          <p>
+            Оставьте короткую заявку — укажите нишу и на каком языке ваша целевая аудитория (иврит, английский, русский или другой). Я изучу задачу и предложу оптимальный формат запуска.
           </p>
+          <a id="direct-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+            Написать сразу в WhatsApp →
+          </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Шаг 01 -->
-          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] relative">
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#112240] text-white text-xs font-extrabold tracking-wider">ШАГ 01</span>
-              <span class="text-3xl font-extrabold text-slate-200 select-none">01</span>
+        <div class="form-card">
+          <form id="lead-form">
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Например, Анна" required />
             </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#112240]">
-              Аудит и стратегия под рынок Израиля
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Я анализирую вашу текущую точку А: посадочную страницу, оффер, аудитории и прошлые рекламные запуски. Нахожу точки потери бюджета и формирую пошаговый план.
-            </p>
-          </div>
 
-          <!-- Шаг 02 -->
-          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] relative">
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#112240] text-white text-xs font-extrabold tracking-wider">ШАГ 02</span>
-              <span class="text-3xl font-extrabold text-slate-200 select-none">02</span>
+            <div class="form-group">
+              <label for="phone">Телефон / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="05X-XXX-XXXX" required />
             </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#112240]">
-              Сборка связки, пиксель и запуск
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Готовлю рекламные креативы и тексты, настраиваю Meta Pixel и события конверсий, собираю кампании в рекламном кабинете и запускаю целевой трафик.
-            </p>
-          </div>
 
-          <!-- Шаг 03 -->
-          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-[#E2E8F0] relative">
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#FF5A36] text-white text-xs font-extrabold tracking-wider">ШАГ 03</span>
-              <span class="text-3xl font-extrabold text-slate-200 select-none">03</span>
+            <div class="form-group">
+              <label for="niche">Направление проекта</label>
+              <select id="niche" name="niche">
+                <option value="Сфера услуг / малый бизнес">Сфера услуг / малый бизнес</option>
+                <option value="Продвижение семинара или курса">Продвижение семинара или курса</option>
+                <option value="Другое">Другое</option>
+              </select>
             </div>
-            <h3 class="text-lg sm:text-xl font-bold text-[#112240]">
-              Месяц плотного ведения и оптимизации
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              После старта я не пропадаю: лично контролирую кампании, отключаю слабые объявления, масштабирую рабочие связки и держу вас в курсе всех ключевых цифр.
-            </p>
-          </div>
+
+            <div class="form-group">
+              <label for="ad-lang">Язык рекламы / аудитории</label>
+              <select id="ad-lang" name="ad-lang">
+                <option value="Иврит (עברית)">Иврит (עברית)</option>
+                <option value="Иврит + Русский / Английский">Иврит + Русский / Английский</option>
+                <option value="Английский (English)">Английский (English)</option>
+                <option value="Русский">Русский</option>
+                <option value="Другой язык">Другой язык</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="package">Интересующий формат</label>
+              <select id="package" name="package">
+                <option value="Быстрый старт + 1-й месяц (1 000 ₪)">Быстрый старт + 1-й месяц (1 000 ₪)</option>
+                <option value="Разбор и стратегия (500 ₪)">Разбор и стратегия (500 ₪)</option>
+                <option value="Ежемесячное ведение PPC (1 500 ₪/мес.)">Ежемесячное ведение PPC (1 500 ₪/мес.)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="link">Ссылка на сайт / Instagram / Facebook (если есть)</label>
+              <input type="text" id="link" name="link" placeholder="https://..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Отправить заявку
+            </button>
+
+            <div id="result-panel" class="result-panel">
+              <h4>Заявка сформирована!</h4>
+              <p id="result-summary"></p>
+              <a id="send-wa-lead" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width: 100%;">
+                Отправить эту заявку в WhatsApp →
+              </a>
+            </div>
+          </form>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ==================== 5. PRICING & PACKAGES SECTION ==================== -->
-    <section id="pricing" class="py-14 sm:py-20 bg-white border-y border-[#E2E8F0]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 sm:mb-12">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5A36]">Прозрачные условия</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#112240] tracking-tight">
-            Форматы и тарифы в ₪
-          </h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600">
-            Выберите удобный формат: от экспресс-разбора текущей воронки до запуска под ключ с моим ведением в первый месяц.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          <!-- Тариф 1: 500 ₪ -->
-          <div class="rounded-2xl bg-[#F7F8FA] p-6 sm:p-8 border border-[#E2E8F0] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Check &amp; Plan</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E2E8F0] text-xs font-semibold text-[#112240]">Диагностика</span>
-              </div>
-              <h3 class="mt-3 text-xl font-bold text-[#112240]">Разбор и стратегия</h3>
-              <div class="mt-4 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold text-[#112240]">500 ₪</span>
-                <span class="text-sm text-slate-500">/ разово</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                Идеально перед запуском рекламы или если текущие заявки обходятся слишком дорого.
-              </p>
-
-              <ul class="mt-6 space-y-3 text-sm text-[#112240]">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Экспресс-аудит воронки, оффера и посадочной страницы</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Проверка рекламного кабинета, целей и настройки пикселя</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Выявление причин слива бюджета и узких мест</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Пошаговый план действий по запуску или докрутке</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onclick="selectPackage('Разбор и стратегия — 500 ₪')"
-              class="mt-8 w-full py-3.5 px-5 rounded-xl bg-white hover:bg-[#112240] text-[#112240] hover:text-white border border-[#112240]/20 hover:border-[#112240] font-bold text-sm transition-all cursor-pointer"
-            >
-              Заказать разбор за 500 ₪
-            </button>
-          </div>
-
-          <!-- Тариф 2: 1 000 ₪ (Выделенный популярный пакет) -->
-          <div class="rounded-2xl bg-[#112240] text-white p-6 sm:p-8 shadow-xl shadow-[#112240]/15 ring-2 ring-[#FF5A36] flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Easy Start</span>
-                <span class="px-3 py-1 rounded-full bg-[#FF5A36] text-white text-xs font-bold">Популярный старт</span>
-              </div>
-              <h3 class="mt-3 text-xl font-bold text-white">Быстрый старт + 1-й месяц ведения</h3>
-              <div class="mt-4 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold text-white">1 000 ₪</span>
-                <span class="text-sm text-slate-300">/ пакет под ключ</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Полная подготовка, запуск рекламы и моё личное ведение в первый месяц работы.
-              </p>
-
-              <ul class="mt-6 space-y-3 text-sm text-slate-100">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Рекламная стратегия и подбор целевых аудиторий в Израиле</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Подготовка рекламных креативов и продающих текстов</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Настройка пикселя, аналитики и запуск кампании</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span><strong class="text-white">1 месяц моего личного ведения</strong> и оптимизации после старта</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onclick="selectPackage('Быстрый старт + 1-й месяц — 1 000 ₪')"
-              class="mt-8 w-full py-4 px-5 rounded-xl bg-[#FF5A36] hover:bg-[#E64825] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#FF5A36]/30 transition-all cursor-pointer"
-            >
-              Выбрать старт за 1 000 ₪
-            </button>
-          </div>
-
-          <!-- Тариф 3: 1 500 ₪ / мес. -->
-          <div class="rounded-2xl bg-[#F7F8FA] p-6 sm:p-8 border border-[#E2E8F0] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Growth &amp; PPC</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-[#E2E8F0] text-xs font-semibold text-[#112240]">Сопровождение</span>
-              </div>
-              <h3 class="mt-3 text-xl font-bold text-[#112240]">Ежемесячное ведение PPC</h3>
-              <div class="mt-4 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold text-[#112240]">1 500 ₪</span>
-                <span class="text-sm text-slate-500">/ мес.</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                Системное ведение и масштабирование кампаний со 2-го месяца и далее.
-              </p>
-
-              <ul class="mt-6 space-y-3 text-sm text-[#112240]">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Регулярное ведение и ежедневный контроль рекламных кампаний</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Тестирование новых гипотез, креативов и аудиторий</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Снижение стоимости заявки и масштабирование рабочих связок</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-[#FF5A36] font-bold">✓</span>
-                  <span>Понятная отчётность по лидам и расходу бюджета</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onclick="selectPackage('Ежемесячное ведение PPC — 1 500 ₪/мес.')"
-              class="mt-8 w-full py-3.5 px-5 rounded-xl bg-white hover:bg-[#112240] text-[#112240] hover:text-white border border-[#112240]/20 hover:border-[#112240] font-bold text-sm transition-all cursor-pointer"
-            >
-              Подключить ведение за 1 500 ₪/мес.
-            </button>
-          </div>
-        </div>
-
-        <!-- Важный инфо-баннер под тарифами -->
-        <div class="mt-8 rounded-2xl bg-[#F7F8FA] border border-[#E2E8F0] p-4 sm:p-5 flex items-start sm:items-center gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-[#FF5A36]/10 text-[#FF5A36] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <p class="text-sm sm:text-base text-[#112240] leading-snug">
-            <strong class="font-bold">Важные условия:</strong> домен и рекламный бюджет оплачиваются отдельно напрямую вами на ваши аккаунты — без скрытых комиссий и посредников.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. INTERACTIVE LEAD CAPTURE SECTION ==================== -->
-    <section id="lead-form" class="py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-[#112240] rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <!-- Левая колонка: текст и прямые контакты -->
-            <div class="lg:col-span-5 space-y-5">
-              <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[#FF5A36] text-xs font-bold uppercase tracking-wider">
-                Быстрая связь
-              </span>
-              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-                Оставить заявку на разбор или запуск
-              </h2>
-              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Заполните короткую форму — я лично изучу ваш запрос и свяжусь с вами в WhatsApp или по телефону, чтобы обсудить задачу и предложить подходящий план.
-              </p>
-
-              <div class="pt-2 space-y-3 text-sm text-slate-200">
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#FF5A36] font-bold">1</span>
-                  <span>Отвечаю лично без менеджеров и ботов</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#FF5A36] font-bold">2</span>
-                  <span>Если у вас уже есть сайт или соцсети — сразу посмотрю их перед звонком</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Правая колонка: форма + мгновенное подтверждение -->
-            <div class="lg:col-span-7">
-              <div class="bg-white text-[#112240] rounded-2xl p-6 sm:p-8 shadow-lg">
-                <form id="ozzoLeadForm" class="space-y-4" novalidate>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label for="leadName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Ваше имя *
-                      </label>
-                      <input
-                        id="leadName"
-                        name="name"
-                        type="text"
-                        required
-                        placeholder="Например, Анна"
-                        class="w-full px-4 py-3 rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] focus:border-[#112240] focus:bg-white focus:outline-none text-sm font-medium transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label for="leadPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Телефон / WhatsApp *
-                      </label>
-                      <input
-                        id="leadPhone"
-                        name="phone"
-                        type="tel"
-                        required
-                        placeholder="050-000-0000"
-                        class="w-full px-4 py-3 rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] focus:border-[#112240] focus:bg-white focus:outline-none text-sm font-medium transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label for="leadNiche" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Ниша
-                      </label>
-                      <select
-                        id="leadNiche"
-                        name="niche"
-                        class="w-full px-4 py-3 rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] focus:border-[#112240] focus:bg-white focus:outline-none text-sm font-medium transition-colors"
-                      >
-                        <option value="Услуги / малый бизнес">Услуги / малый бизнес</option>
-                        <option value="Семинар или курс">Семинар или курс</option>
-                        <option value="Другое">Другое</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label for="leadPackage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Формат
-                      </label>
-                      <select
-                        id="leadPackage"
-                        name="package"
-                        class="w-full px-4 py-3 rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] focus:border-[#112240] focus:bg-white focus:outline-none text-sm font-medium transition-colors"
-                      >
-                        <option value="Быстрый старт + 1-й месяц — 1 000 ₪">Быстрый старт + 1-й месяц — 1 000 ₪</option>
-                        <option value="Разбор и стратегия — 500 ₪">Разбор и стратегия — 500 ₪</option>
-                        <option value="Ежемесячное ведение PPC — 1 500 ₪/мес.">Ежемесячное ведение PPC — 1 500 ₪/мес.</option>
-                        <option value="Нужна консультация">Нужна консультация</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="leadComment" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Комментарий / ссылка на сайт или соцсети
-                    </label>
-                    <textarea
-                      id="leadComment"
-                      name="comment"
-                      rows="3"
-                      placeholder="Кратко опишите вашу задачу или вставьте ссылку на Instagram / Facebook / сайт"
-                      class="w-full px-4 py-3 rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] focus:border-[#112240] focus:bg-white focus:outline-none text-sm font-medium transition-colors resize-none"
-                    ></textarea>
-                  </div>
-
-                  <!-- Блок ошибки валидации -->
-                  <div id="formErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm text-red-700 font-medium"></div>
-
-                  <button
-                    type="submit"
-                    class="w-full py-4 px-6 rounded-xl bg-[#FF5A36] hover:bg-[#E64825] text-white font-bold text-base shadow-lg shadow-[#FF5A36]/25 transition-all cursor-pointer"
-                  >
-                    Отправить заявку
-                  </button>
-
-                  <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-                    Нажимая кнопку, вы соглашаетесь с
-                    <button type="button" onclick="openPrivacyModal()" class="underline hover:text-[#112240] cursor-pointer">
-                      Политикой конфиденциальности
-                    </button>.
-                  </p>
-                </form>
-
-                <!-- Карточка подтверждения после отправки заявки -->
-                <div id="leadConfirmationCard" class="hidden space-y-5">
-                  <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 class="text-lg sm:text-xl font-extrabold text-[#112240]">Заявка сформирована!</h3>
-                      <p class="text-xs sm:text-sm text-slate-500">Проверьте данные ниже и отправьте их в один клик в WhatsApp</p>
-                    </div>
-                  </div>
-
-                  <!-- Резюме заявки -->
-                  <div id="leadSummaryBox" class="rounded-xl bg-[#F7F8FA] border border-[#E2E8F0] p-4 space-y-2 text-sm"></div>
-
-                  <!-- Главная кнопка 1-клик отправки в WhatsApp -->
-                  <a
-                    id="whatsappInstantSendBtn"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="w-full py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-600/20 transition-all"
-                  >
-                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                    </svg>
-                    Отправить эту заявку сразу в WhatsApp
-                  </a>
-
-                  <div class="flex items-center justify-between pt-1">
-                    <button
-                      type="button"
-                      onclick="resetLeadForm()"
-                      class="text-xs font-semibold text-slate-500 hover:text-[#112240] underline cursor-pointer"
-                    >
-                      ← Изменить данные заявки
-                    </button>
-                    <button
-                      type="button"
-                      id="copyLeadBtn"
-                      onclick="copyLeadSummary()"
-                      class="text-xs font-semibold text-[#112240] hover:text-[#FF5A36] cursor-pointer"
-                    >
-                      Скопировать текст заявки
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. FAQ ACCORDION SECTION ==================== -->
-    <section id="faq" class="py-14 sm:py-20 bg-white border-t border-[#E2E8F0]">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10 sm:mb-12">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5A36]">Ответы на вопросы</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#112240] tracking-tight">
-            Частые вопросы
-          </h2>
-        </div>
-
-        <div class="space-y-3.5" id="faqAccordion">
-          <!-- Вопрос 1 -->
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F7F8FA] overflow-hidden">
-            <button
-              type="button"
-              class="faq-toggle w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#112240] cursor-pointer"
-              aria-expanded="false"
-            >
-              <span>Почему я работаю напрямую, а не как агентство?</span>
-              <span class="faq-icon text-[#FF5A36] text-xl font-bold transition-transform duration-200">+</span>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-[#E2E8F0]/70 pt-3.5">
-              В крупных агентствах вы оплачиваете офис, аккаунт-менеджеров и передачу задач по цепочке. В Ozzo Ads я лично анализирую ваш проект, собираю стратегию, настраиваю кампании и слежу за аналитикой — вы платите только за конкретную работу и результат.
-            </div>
-          </div>
-
-          <!-- Вопрос 2 -->
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F7F8FA] overflow-hidden">
-            <button
-              type="button"
-              class="faq-toggle w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#112240] cursor-pointer"
-              aria-expanded="false"
-            >
-              <span>Как оплачивается рекламный бюджет и домен?</span>
-              <span class="faq-icon text-[#FF5A36] text-xl font-bold transition-transform duration-200">+</span>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-[#E2E8F0]/70 pt-3.5">
-              Рекламный бюджет (Meta / Google) и домен оплачиваются вами напрямую с вашей карты в ваших рекламных и регистрационных аккаунтах. Все доступы, статистика и данные остаются полностью вашими — без моих наценок и комиссий на бюджет.
-            </div>
-          </div>
-
-          <!-- Вопрос 3 -->
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F7F8FA] overflow-hidden">
-            <button
-              type="button"
-              class="faq-toggle w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#112240] cursor-pointer"
-              aria-expanded="false"
-            >
-              <span>С чего лучше начать, если реклама уже запускалась, но не дала заявок?</span>
-              <span class="faq-icon text-[#FF5A36] text-xl font-bold transition-transform duration-200">+</span>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-[#E2E8F0]/70 pt-3.5">
-              В таком случае оптимально начать с пакета <strong>«Разбор и стратегия (500 ₪)»</strong>. Я проверю ваш рекламный кабинет, пиксель, аудитории и предложение, покажу, где именно терялись клиенты, и дам чёткий план перезапуска.
-            </div>
-          </div>
-
-          <!-- Вопрос 4 -->
-          <div class="rounded-2xl border border-[#E2E8F0] bg-[#F7F8FA] overflow-hidden">
-            <button
-              type="button"
-              class="faq-toggle w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#112240] cursor-pointer"
-              aria-expanded="false"
-            >
-              <span>На каком языке может идти реклама в Израиле?</span>
-              <span class="faq-icon text-[#FF5A36] text-xl font-bold transition-transform duration-200">+</span>
-            </button>
-            <div class="faq-content hidden px-5 pb-5 sm:px-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-[#E2E8F0]/70 pt-3.5">
-              Мы подбираем язык кампаний под вашу целевую аудиторию в Израиле: для русскоязычного сегмента запускаем на русском языке, а при работе на широкий локальный рынок адаптируем объявления и воронки под иврит или билингвальный формат.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-[#112240] text-slate-300 py-10 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div class="flex items-center gap-2.5">
-        <span class="font-extrabold text-white tracking-tight text-base">OZZO ADS</span>
-        <span class="text-slate-500">•</span>
-        <span>Digital-маркетинг, стратегия и PPC в Израиле 🇮🇱</span>
-      </div>
-
-      <div class="flex items-center gap-5">
-        <button
-          type="button"
-          onclick="openPrivacyModal()"
-          class="text-slate-300 hover:text-white underline transition-colors cursor-pointer"
-        >
-          Политика конфиденциальности
-        </button>
-        <span class="text-slate-500">© <span id="currentYear"></span> Ozzo Ads</span>
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Ozzo Ads • Digital-маркетинг, стратегия и PPC в Израиле</div>
+      <div>
+        <a onclick="openPrivacy()">Политика конфиденциальности</a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== PRIVACY POLICY MODAL (ДЛЯ META ADS) ==================== -->
-  <div
-    id="privacyModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#112240]/75 backdrop-blur-xs"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="privacyModalTitle"
-  >
-    <div class="bg-white text-[#112240] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-[#E2E8F0]">
-      <div class="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
-        <h3 id="privacyModalTitle" class="text-lg font-extrabold text-[#112240]">Политика конфиденциальности Ozzo Ads</h3>
-        <button
-          type="button"
-          onclick="closePrivacyModal()"
-          class="w-8 h-8 rounded-lg bg-[#F7F8FA] hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer"
-          aria-label="Закрыть"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-600 leading-relaxed">
-        <p>
-          Настоящая Политика конфиденциальности описывает, как проект <strong>Ozzo Ads</strong> обрабатывает персональные данные, оставленные пользователями на данном сайте.
-        </p>
-        <p>
-          <strong>1. Какие данные собираются:</strong> при заполнении формы заявки вы добровольно указываете имя, номер телефона / WhatsApp, сферу деятельности и комментарий к проекту.
-        </p>
-        <p>
-          <strong>2. Цель обработки:</strong> данные используются исключительно для обратной связи с вами, проведения консультации, маркетингового разбора или подготовки рекламного запуска. Ваши контакты не передаются третьим лицам и не используются для спам-рассылок.
-        </p>
-        <p>
-          <strong>3. Аналитика и файлы cookie:</strong> на сайте могут использоваться инструменты веб-аналитики и Meta Pixel для оценки эффективности рекламных кампаний и улучшения работы страницы.
-        </p>
-        <p>
-          <strong>4. Удаление данных:</strong> вы можете в любой момент запросить изменение или удаление ваших контактных данных, написав напрямую в WhatsApp или через форму обратной связи на сайте.
-        </p>
-      </div>
-      <div class="px-6 py-4 border-t border-[#E2E8F0] flex justify-end">
-        <button
-          type="button"
-          onclick="closePrivacyModal()"
-          class="px-5 py-2.5 rounded-xl bg-[#112240] text-white text-sm font-bold hover:bg-[#1D355E] transition-colors cursor-pointer"
-        >
-          Понятно
-        </button>
-      </div>
+  <!-- Privacy Modal -->
+  <div id="privacy-modal" class="modal-backdrop" onclick="closePrivacy(event)">
+    <div class="modal">
+      <h3>Политика конфиденциальности Ozzo Ads</h3>
+      <p>
+        Я уважаю вашу конфиденциальность. Контактные данные (имя, номер телефона и ссылка на проект), которые вы оставляете в форме на сайте, используются исключительно для связи с вами по вопросам маркетингового аудита и настройки рекламы.
+      </p>
+      <p>
+        Ваши данные не передаются третьим лицам и не используются для спам-рассылок. На сайте могут применяться инструменты веб-аналитики (Meta Pixel) для оценки эффективности рекламных кампаний.
+      </p>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('privacy-modal').style.display='none'">
+        Закрыть
+      </button>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    /**
-     * КОНФИГУРАЦИЯ ВЛАДЕЛЬЦА САЙТА
-     * Замените WHATSAPP_PHONE на ваш номер в Израиле в формате 9725XXXXXXXX (без + и пробелов)
-     */
     const CONFIG = {
-      WHATSAPP_PHONE: '972500000000', // <-- ВСТАВЬТЕ СЮДА ВАШ НОМЕР WHATSAPP (например: 972541234567)
+      whatsappNumber: '972559575910'
     };
 
-    let lastFormattedLeadText = '';
+    const directWaBtn = document.getElementById('direct-wa-btn');
+    directWaBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Здравствуйте! Хочу обсудить запуск рекламы с Ozzo Ads.')}`;
 
-    // Текущий год в футере
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-    // Инициализация быстрых ссылок WhatsApp
-    function buildWhatsAppUrl(messageText) {
-      const encoded = encodeURIComponent(messageText);
-      return `https://wa.me/${CONFIG.WHATSAPP_PHONE}?text=${encoded}`;
+    function selectPackage(pkgName) {
+      const select = document.getElementById('package');
+      select.value = pkgName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.wa-direct-link').forEach((link) => {
-      const customText = link.getAttribute('data-wa-quick') || 'Здравствуйте! Хочу обсудить рекламу в Израиле.';
-      link.setAttribute('href', buildWhatsAppUrl(customText));
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-    });
-
-    // Выбор пакета из карточек тарифов и плавный переход к форме
-    function selectPackage(packageName) {
-      const packageSelect = document.getElementById('leadPackage');
-      if (packageSelect) {
-        packageSelect.value = packageName;
-      }
-      resetLeadForm();
-      scrollToFormAndFocus();
+    function openPrivacy() {
+      document.getElementById('privacy-modal').style.display = 'grid';
     }
 
-    // Выбор ниши из карточек "С чем я помогаю"
-    function selectNicheAndScroll(nicheName) {
-      const nicheSelect = document.getElementById('leadNiche');
-      if (nicheSelect) {
-        nicheSelect.value = nicheName;
-      }
-      resetLeadForm();
-      scrollToFormAndFocus();
-    }
-
-    // Кнопка "Написать в WhatsApp" в Hero: предзаполняет формат и переводит к форме или открывает WhatsApp
-    function openQuickLeadModal(presetPackage) {
-      const packageSelect = document.getElementById('leadPackage');
-      if (packageSelect && presetPackage) {
-        packageSelect.value = presetPackage;
-      }
-      resetLeadForm();
-      scrollToFormAndFocus();
-    }
-
-    function scrollToFormAndFocus() {
-      const formSection = document.getElementById('lead-form');
-      if (formSection) {
-        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => {
-          const nameInput = document.getElementById('leadName');
-          if (nameInput) nameInput.focus();
-        }, 550);
+    function closePrivacy(e) {
+      if (e.target.id === 'privacy-modal') {
+        document.getElementById('privacy-modal').style.display = 'none';
       }
     }
 
-    // Безопасный вызов события Meta Pixel Lead
-    function trackMetaLeadEvent(payload) {
-      try {
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', {
-            content_name: payload.selectedPackage,
-            content_category: payload.niche,
-          });
-        }
-      } catch (err) {
-        console.warn('Meta Pixel Lead event skipped:', err);
-      }
-    }
-
-    // Обработка отправки формы
-    const leadForm = document.getElementById('ozzoLeadForm');
-    const errorBox = document.getElementById('formErrorBox');
-    const confirmationCard = document.getElementById('leadConfirmationCard');
-    const summaryBox = document.getElementById('leadSummaryBox');
-    const waInstantBtn = document.getElementById('whatsappInstantSendBtn');
-
-    leadForm.addEventListener('submit', function (e) {
+    document.getElementById('lead-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      errorBox.classList.add('hidden');
-      errorBox.textContent = '';
 
-      const name = document.getElementById('leadName').value.trim();
-      const phone = document.getElementById('leadPhone').value.trim();
-      const niche = document.getElementById('leadNiche').value;
-      const selectedPackage = document.getElementById('leadPackage').value;
-      const comment = document.getElementById('leadComment').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const niche = document.getElementById('niche').value;
+      const adLang = document.getElementById('ad-lang').value;
+      const pkg = document.getElementById('package').value;
+      const link = document.getElementById('link').value.trim() || 'не указана';
 
-      if (!name) {
-        showFormError('Пожалуйста, укажите ваше имя.');
-        document.getElementById('leadName').focus();
-        return;
-      }
+      const message =
+        `Новая заявка с сайта Ozzo Ads:\n` +
+        `Имя: ${name}\n` +
+        `Телефон: ${phone}\n` +
+        `Ниша: ${niche}\n` +
+        `Язык рекламы: ${adLang}\n` +
+        `Формат: ${pkg}\n` +
+        `Ссылка: ${link}`;
 
-      if (!phone || phone.replace(/\D/g, '').length < 7) {
-        showFormError('Пожалуйста, укажите корректный номер телефона или WhatsApp.');
-        document.getElementById('leadPhone').focus();
-        return;
-      }
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-      // Трекинг конверсии Meta Pixel (если подключён)
-      trackMetaLeadEvent({ niche, selectedPackage });
+      document.getElementById('result-summary').textContent =
+        `${name} • ${pkg} (${niche}, ${adLang}). Нажмите кнопку ниже, чтобы мгновенно передать данные в WhatsApp:`;
+      document.getElementById('send-wa-lead').href = waUrl;
+      document.getElementById('result-panel').style.display = 'block';
 
-      // Формируем текст сообщения для мгновенной отправки в WhatsApp
-      const lines = [
-        'Здравствуйте! Заявка с сайта Ozzo Ads:',
-        `• Имя: ${name}`,
-        `• Телефон / WhatsApp: ${phone}`,
-        `• Ниша: ${niche}`,
-        `• Формат: ${selectedPackage}`,
-      ];
-      if (comment) {
-        lines.push(`• Комментарий / ссылка: ${comment}`);
-      }
-      lastFormattedLeadText = lines.join('\n');
-
-      // Отображаем резюме в карточке подтверждения (безопасно через textContent)
-      summaryBox.innerHTML = '';
-      const items = [
-        { label: 'Имя', value: name },
-        { label: 'Телефон / WhatsApp', value: phone },
-        { label: 'Ниша', value: niche },
-        { label: 'Формат', value: selectedPackage },
-      ];
-      if (comment) {
-        items.push({ label: 'Комментарий', value: comment });
-      }
-
-      items.forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 border-b border-[#E2E8F0]/70 last:border-b-0 pb-1.5 last:pb-0';
-
-        const keyEl = document.createElement('span');
-        keyEl.className = 'text-xs font-semibold text-slate-500';
-        keyEl.textContent = item.label + ':';
-
-        const valEl = document.createElement('span');
-        valEl.className = 'text-sm font-bold text-[#112240] break-words';
-        valEl.textContent = item.value;
-
-        row.appendChild(keyEl);
-        row.appendChild(valEl);
-        summaryBox.appendChild(row);
-      });
-
-      waInstantBtn.setAttribute('href', buildWhatsAppUrl(lastFormattedLeadText));
-
-      // Переключаем вид на карточку подтверждения
-      leadForm.classList.add('hidden');
-      confirmationCard.classList.remove('hidden');
-    });
-
-    function showFormError(msg) {
-      errorBox.textContent = msg;
-      errorBox.classList.remove('hidden');
-    }
-
-    function resetLeadForm() {
-      confirmationCard.classList.add('hidden');
-      leadForm.classList.remove('hidden');
-      errorBox.classList.add('hidden');
-    }
-
-    // Копирование текста заявки в буфер обмена (совместимо с iframe)
-    function copyLeadSummary() {
-      if (!lastFormattedLeadText) return;
-      const tempTextarea = document.createElement('textarea');
-      tempTextarea.value = lastFormattedLeadText;
-      tempTextarea.style.position = 'fixed';
-      tempTextarea.style.opacity = '0';
-      document.body.appendChild(tempTextarea);
-      tempTextarea.select();
-      try {
-        document.execCommand('copy');
-        const copyBtn = document.getElementById('copyLeadBtn');
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Скопировано ✓';
-        setTimeout(() => {
-          copyBtn.textContent = originalText;
-        }, 2000);
-      } catch (err) {
-        console.warn('Copy failed:', err);
-      }
-      document.body.removeChild(tempTextarea);
-    }
-
-    // FAQ Аккордеон
-    document.querySelectorAll('.faq-toggle').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const content = btn.nextElementSibling;
-        const icon = btn.querySelector('.faq-icon');
-        const isOpen = !content.classList.contains('hidden');
-
-        // Закрываем остальные пункты
-        document.querySelectorAll('.faq-content').forEach((el) => el.classList.add('hidden'));
-        document.querySelectorAll('.faq-icon').forEach((ic) => (ic.textContent = '+'));
-        document.querySelectorAll('.faq-toggle').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-
-        if (!isOpen) {
-          content.classList.remove('hidden');
-          icon.textContent = '−';
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    // Модальное окно Политики конфиденциальности
-    const privacyModal = document.getElementById('privacyModal');
-
-    function openPrivacyModal() {
-      privacyModal.classList.remove('hidden');
-      privacyModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePrivacyModal() {
-      privacyModal.classList.add('hidden');
-      privacyModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    privacyModal.addEventListener('click', (e) => {
-      if (e.target === privacyModal) {
-        closePrivacyModal();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) {
-        closePrivacyModal();
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: pkg, content_category: niche });
       }
     });
   </script>
