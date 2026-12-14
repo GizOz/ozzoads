@@ -450,7 +450,7 @@
       margin-bottom: 6px;
       color: var(--navy);
     }
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--border);
@@ -462,7 +462,11 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    input:focus, select:focus, textarea:focus {
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
       border-color: var(--coral);
       background: var(--white);
     }
@@ -710,7 +714,7 @@
               <li><span class="check-circle">✓</span> Пошаговый план запуска и доработок</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-secondary" onclick="selectPackage('Разбор и стратегия (500 ₪)')">
+          <button type="button" class="btn btn-secondary" onclick="selectPackage('Хочу Разбор и стратегию (500 ₪)')">
             Выбрать разбор
           </button>
         </div>
@@ -729,7 +733,7 @@
               <li><span class="check-circle">✓</span> <strong>1 месяц личного ведения</strong> после запуска</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-primary" onclick="selectPackage('Быстрый старт + 1-й месяц (1 000 ₪)')">
+          <button type="button" class="btn btn-primary" onclick="selectPackage('Хочу Быстрый старт + 1-й месяц (1 000 ₪)')">
             Запустить проект
           </button>
         </div>
@@ -747,7 +751,7 @@
               <li><span class="check-circle">✓</span> Масштабирование рабочих связок</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-secondary" onclick="selectPackage('Ежемесячное ведение PPC (1 500 ₪/мес.)')">
+          <button type="button" class="btn btn-secondary" onclick="selectPackage('Хочу Ежемесячное ведение PPC (1 500 ₪/мес.)')">
             Подключить ведение
           </button>
         </div>
@@ -767,7 +771,7 @@
           <div class="section-tag">Связаться со мной</div>
           <h2>Обсудим ваш проект в Израиле</h2>
           <p>
-            Оставьте короткую заявку — укажите нишу и на каком языке ваша целевая аудитория (иврит, английский, русский или другой). Я изучу задачу и предложу оптимальный формат запуска.
+            Оставьте контакты и коротко напишите, что нужно — я изучу задачу и предложу оптимальный формат запуска.
           </p>
           <a id="direct-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
             Написать сразу в WhatsApp →
@@ -777,47 +781,23 @@
         <div class="form-card">
           <form id="lead-form">
             <div class="form-group">
-              <label for="name">Ваше имя</label>
-              <input type="text" id="name" name="name" placeholder="Например, Анна" required />
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required />
             </div>
 
             <div class="form-group">
-              <label for="phone">Телефон / WhatsApp</label>
+              <label for="phone">Номер телефона / WhatsApp</label>
               <input type="tel" id="phone" name="phone" placeholder="05X-XXX-XXXX" required />
             </div>
 
             <div class="form-group">
-              <label for="niche">Направление проекта</label>
-              <select id="niche" name="niche">
-                <option value="Сфера услуг / малый бизнес">Сфера услуг / малый бизнес</option>
-                <option value="Продвижение семинара или курса">Продвижение семинара или курса</option>
-                <option value="Другое">Другое</option>
-              </select>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" required />
             </div>
 
             <div class="form-group">
-              <label for="ad-lang">Язык рекламы / аудитории</label>
-              <select id="ad-lang" name="ad-lang">
-                <option value="Иврит (עברית)">Иврит (עברית)</option>
-                <option value="Иврит + Русский / Английский">Иврит + Русский / Английский</option>
-                <option value="Английский (English)">Английский (English)</option>
-                <option value="Русский">Русский</option>
-                <option value="Другой язык">Другой язык</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="package">Интересующий формат</label>
-              <select id="package" name="package">
-                <option value="Быстрый старт + 1-й месяц (1 000 ₪)">Быстрый старт + 1-й месяц (1 000 ₪)</option>
-                <option value="Разбор и стратегия (500 ₪)">Разбор и стратегия (500 ₪)</option>
-                <option value="Ежемесячное ведение PPC (1 500 ₪/мес.)">Ежемесячное ведение PPC (1 500 ₪/мес.)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="link">Ссылка на сайт / Instagram / Facebook (если есть)</label>
-              <input type="text" id="link" name="link" placeholder="https://..." />
+              <label for="task">Что нужно</label>
+              <textarea id="task" name="task" placeholder="Опишите коротко ваш проект, задачу или выбранный формат работы" required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
@@ -852,7 +832,7 @@
     <div class="modal">
       <h3>Политика конфиденциальности Ozzo Ads</h3>
       <p>
-        Я уважаю вашу конфиденциальность. Контактные данные (имя, номер телефона и ссылка на проект), которые вы оставляете в форме на сайте, используются исключительно для связи с вами по вопросам маркетингового аудита и настройки рекламы.
+        Я уважаю вашу конфиденциальность. Контактные данные (имя, номер телефона, email и описание задачи), которые вы оставляете в форме на сайте, используются исключительно для связи с вами по вопросам маркетингового аудита и настройки рекламы.
       </p>
       <p>
         Ваши данные не передаются третьим лицам и не используются для спам-рассылок. На сайте могут применяться инструменты веб-аналитики (Meta Pixel) для оценки эффективности рекламных кампаний.
@@ -871,10 +851,13 @@
     const directWaBtn = document.getElementById('direct-wa-btn');
     directWaBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Здравствуйте! Хочу обсудить запуск рекламы с Ozzo Ads.')}`;
 
-    function selectPackage(pkgName) {
-      const select = document.getElementById('package');
-      select.value = pkgName;
+    function selectPackage(pkgText) {
+      const taskField = document.getElementById('task');
+      if (!taskField.value.trim()) {
+        taskField.value = pkgText;
+      }
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      taskField.focus();
     }
 
     function openPrivacy() {
@@ -892,29 +875,25 @@
 
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
-      const niche = document.getElementById('niche').value;
-      const adLang = document.getElementById('ad-lang').value;
-      const pkg = document.getElementById('package').value;
-      const link = document.getElementById('link').value.trim() || 'не указана';
+      const email = document.getElementById('email').value.trim();
+      const task = document.getElementById('task').value.trim();
 
       const message =
         `Новая заявка с сайта Ozzo Ads:\n` +
         `Имя: ${name}\n` +
         `Телефон: ${phone}\n` +
-        `Ниша: ${niche}\n` +
-        `Язык рекламы: ${adLang}\n` +
-        `Формат: ${pkg}\n` +
-        `Ссылка: ${link}`;
+        `Email: ${email}\n` +
+        `Задача: ${task}`;
 
       const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
       document.getElementById('result-summary').textContent =
-        `${name} • ${pkg} (${niche}, ${adLang}). Нажмите кнопку ниже, чтобы мгновенно передать данные в WhatsApp:`;
+        `${name} (${phone}, ${email}). Нажмите кнопку ниже, чтобы отправить заявку в WhatsApp:`;
       document.getElementById('send-wa-lead').href = waUrl;
       document.getElementById('result-panel').style.display = 'block';
 
       if (typeof fbq === 'function') {
-        fbq('track', 'Lead', { content_name: pkg, content_category: niche });
+        fbq('track', 'Lead', { content_name: task });
       }
     });
   </script>
