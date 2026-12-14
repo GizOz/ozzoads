@@ -122,12 +122,16 @@
       border: none;
       transition: all 0.2s ease;
     }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
     .btn-primary {
       background: var(--coral);
       color: var(--white);
       box-shadow: 0 8px 20px rgba(255, 90, 54, 0.25);
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--coral-hover);
       transform: translateY(-1px);
     }
@@ -489,7 +493,7 @@
     .result-panel p {
       color: #15803D;
       font-size: 13.5px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
 
     /* Footer */
@@ -774,11 +778,8 @@
           <div class="section-tag">Связаться со мной</div>
           <h2>Обсудим ваш проект в Израиле</h2>
           <p>
-            Оставьте контакты и коротко напишите, что нужно — я изучу задачу и предложу оптимальный формат запуска.
+            Оставьте контакты и коротко напишите, что нужно — я изучу задачу и свяжусь с вами с предложением по запуску.
           </p>
-          <a id="direct-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
-            Написать сразу в WhatsApp →
-          </a>
         </div>
 
         <div class="form-card">
@@ -803,16 +804,13 @@
               <textarea id="task" name="task" placeholder="Опишите коротко ваш проект, задачу или выбранный формат работы" required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
               Отправить заявку
             </button>
 
             <div id="result-panel" class="result-panel">
-              <h4>Заявка сформирована!</h4>
-              <p id="result-summary"></p>
-              <a id="send-wa-lead" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width: 100%;">
-                Отправить эту заявку в WhatsApp →
-              </a>
+              <h4>Заявка принята!</h4>
+              <p id="result-summary">Спасибо! Я получила ваши контакты и скоро свяжусь с вами.</p>
             </div>
           </form>
         </div>
@@ -848,16 +846,8 @@
 
   <script>
     const CONFIG = {
-      whatsappNumber: '972559575910'
+      webhookUrl: 'https://hook.eu1.make.com/or865msndqpodpcj26sav5hxfpmtlo3y'
     };
-
-    const directWaBtn = document.getElementById('direct-wa-btn');
-    directWaBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Здравствуйте! Хочу обсудить запуск рекламы с Ozzo Ads.')}`;
-    directWaBtn.addEventListener('click', function() {
-      if (typeof fbq === 'function') {
-        fbq('track', 'Lead', { content_name: 'Direct WhatsApp Click' });
-      }
-    });
 
     function selectPackage(pkgText) {
       const taskField = document.getElementById('task');
@@ -878,31 +868,39 @@
       }
     }
 
-    document.getElementById('lead-form').addEventListener('submit', function(e) {
+    document.getElementById('lead-form').addEventListener('submit', async function(e) {
       e.preventDefault();
 
+      const submitBtn = document.getElementById('submit-btn');
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const email = document.getElementById('email').value.trim();
       const task = document.getElementById('task').value.trim();
 
-      const message =
-        `Новая заявка с сайта Ozzo Ads:\n` +
-        `Имя: ${name}\n` +
-        `Телефон: ${phone}\n` +
-        `Email: ${email}\n` +
-        `Задача: ${task}`;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
 
-      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-      document.getElementById('result-summary').textContent =
-        `${name} (${phone}, ${email}). Нажмите кнопку ниже, чтобы отправить заявку в WhatsApp:`;
-      document.getElementById('send-wa-lead').href = waUrl;
-      document.getElementById('result-panel').style.display = 'block';
+      try {
+        await fetch(CONFIG.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, email, task })
+        });
+      } catch (err) {
+        console.error('Webhook submit error:', err);
+      }
 
       if (typeof fbq === 'function') {
         fbq('track', 'Lead', { content_name: task });
       }
+
+      document.getElementById('result-summary').textContent =
+        `Спасибо, ${name}! Заявка принята, я свяжусь с вами по номеру ${phone} в ближайшее время.`;
+      document.getElementById('result-panel').style.display = 'block';
+      document.getElementById('lead-form').reset();
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Отправить заявку';
     });
   </script>
 </body>
