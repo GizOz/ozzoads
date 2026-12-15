@@ -6,10 +6,10 @@
   <title>Ozzo Ads — Запуск рекламы и одностраничного сайта для бизнеса и мероприятий в Израиле</title>
   <meta name="description" content="3+ года опыта на рынке Израиля. Настрою поток заявок и продаж через Meta, Google, YouTube, TikTok и LinkedIn (иврит, русский, английский) — без дорогих агентств за 4 000 ₪/мес." />
 
-  <!-- Google Fonts: Manrope & Inter with Cyrillic support -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,7 +19,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Manrope', 'Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             beige: {
@@ -27,7 +28,7 @@
               soft: '#EFE9DF',
               sand: '#EAE2D6',
               card: '#FFFDF9',
-              border: '#E5DEC9',
+              border: '#E4DDD0',
             },
             navy: {
               950: '#0B172B',
@@ -74,32 +75,38 @@
   <!-- End Meta Pixel Code -->
 
   <style>
-    /* Тёплый молочно-бежевый фон (~70%) с архитектурной сеткой */
+    /* 70% Warm Beige background with subtle 48px architectural grid */
     .bg-beige-grid {
       background-color: #F7F3EC;
       background-image:
-        linear-gradient(to right, rgba(17, 34, 64, 0.042) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 34, 64, 0.042) 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(to right, rgba(17, 34, 64, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 34, 64, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
-    /* Глубокий синий фон (~30%) с тонкой архитектурной сеткой */
+    /* 30% Deep Navy panel with subtle architectural grid */
     .bg-navy-grid {
       background-color: #112240;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 44px 44px;
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
-    /* Тонкие точечные матрицы для фонового ритма */
+    /* Subtle dot matrix accents */
     .bg-dot-matrix {
-      background-image: radial-gradient(rgba(17, 34, 64, 0.14) 1.5px, transparent 1.5px);
+      background-image: radial-gradient(rgba(17, 34, 64, 0.16) 1.5px, transparent 1.5px);
       background-size: 16px 16px;
     }
     .bg-dot-matrix-coral {
-      background-image: radial-gradient(rgba(255, 90, 54, 0.28) 1.5px, transparent 1.5px);
+      background-image: radial-gradient(rgba(255, 90, 54, 0.35) 1.5px, transparent 1.5px);
       background-size: 16px 16px;
     }
-    /* Мягкие объёмные тени для карточек как на макете */
+    /* Sticky glassmorphism header */
+    .glass-header {
+      background-color: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    /* Boutique ivory card shadows */
     .editorial-card {
       box-shadow: 0 12px 32px rgba(17, 34, 64, 0.055), 0 2px 6px rgba(17, 34, 64, 0.03);
     }
@@ -108,7 +115,7 @@
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
     .animate-float-slow {
       animation: floatSlow 5.5s ease-in-out infinite;
@@ -118,12 +125,12 @@
     }
   </style>
 </head>
-<body class="bg-beige-grid text-navy-900 font-sans antialiased selection:bg-coral-500 selection:text-white overflow-x-hidden">
+<body class="bg-beige-grid text-navy-900 font-sans antialiased selection:bg-coral-500 selection:text-white overflow-x-hidden pb-16 sm:pb-0">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-50 bg-beige-base/90 backdrop-blur-md border-b border-beige-border">
+  <!-- Sticky Glassmorphism Header (Contains the ONLY WhatsApp button on the page) -->
+  <header class="sticky top-0 z-50 glass-header border-b border-beige-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Ozzo Ads Geometric Triangle-Play Logo -->
+      <!-- Ozzo Ads Custom Geometric Triangle/Play-Arrow Logo -->
       <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="Ozzo Ads — На главную">
         <svg class="w-9 h-9 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M32 8L10 52L21 45.5L32 23.5L43 45.5L54 52L32 8Z" fill="#112240"/>
@@ -133,23 +140,22 @@
         <span class="font-display text-xl font-extrabold tracking-tight text-navy-900">OZZO <span class="text-coral-500">ADS</span></span>
       </a>
 
-      <!-- Anchor Navigation -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-navy-900/75">
+      <!-- Center Anchor Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-navy-900/80">
         <a href="#audience" class="hover:text-coral-500 transition-colors">Кому подойдёт</a>
         <a href="#pricing" class="hover:text-coral-500 transition-colors">Тарифы</a>
-        <a href="#cases" class="hover:text-coral-500 transition-colors">Результаты</a>
+        <a href="#results" class="hover:text-coral-500 transition-colors">Результаты</a>
         <a href="#process" class="hover:text-coral-500 transition-colors">Как работаем</a>
         <a href="#faq" class="hover:text-coral-500 transition-colors">FAQ</a>
       </nav>
 
-      <!-- Primary Coral WhatsApp Button -->
+      <!-- ONLY WhatsApp Button on the entire page -->
       <a
+        id="header-whatsapp-btn"
         href="https://wa.me/972559575910"
-        data-wa-message="Здравствуйте, Гизем! Хочу обсудить запуск рекламы в Израиле."
-        data-wa-source="Header WhatsApp"
         target="_blank"
         rel="noopener noreferrer"
-        class="js-whatsapp-btn inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl shadow-md shadow-coral-500/20 transition-all hover:-translate-y-0.5 shrink-0"
+        class="inline-flex items-center gap-2 bg-coral-500 hover:bg-coral-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl shadow-md shadow-coral-500/20 transition-all hover:-translate-y-0.5 shrink-0"
       >
         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.184-1.359a9.923 9.923 0 0 0 4.847 1.258h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.903 9.903 0 0 0 12.031 2zm5.82 14.285c-.246.691-1.434 1.32-1.992 1.402-.508.078-1.152.109-1.859-.117-.43-.137-.98-.32-1.688-.625-2.973-1.285-4.914-4.277-5.063-4.477-.148-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.371.793-.371.199 0 .398.004.57.012.184.008.43-.07.672.512.246.594.84 2.055.914 2.203.074.148.125.32.023.52-.102.199-.152.32-.301.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.102 1.734.816 2.031.965.297.148.496.223.57.348.074.125.074.719-.172 1.41z"/></svg>
         <span>Написать в WhatsApp</span>
@@ -157,45 +163,46 @@
     </div>
   </header>
 
-  <!-- Hero Section: Vertical Split (~67% Warm Milky-Beige Left / ~33% Deep Navy Right) -->
+  <!-- Hero Section: Exact 70% Warm Beige Left / 30% Deep Navy Right Split from Reference -->
   <section class="relative border-b border-beige-border overflow-hidden">
-    <div class="grid lg:grid-cols-12 min-h-[650px]">
-      <!-- Left ~67% (8 of 12 cols): Warm Creamy Beige -->
+    <div class="grid lg:grid-cols-12 min-h-[620px]">
+      <!-- Left ~67% (8 of 12 cols): Warm Beige Column -->
       <div class="lg:col-span-8 relative flex items-center py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:pl-12 xl:pl-20 lg:pr-12 overflow-hidden">
-        <!-- Architectural Dot Matrix Top-Left -->
-        <div class="hidden sm:block absolute top-6 left-6 w-28 h-28 bg-dot-matrix pointer-events-none" aria-hidden="true"></div>
+        <!-- Subtle Dot Matrix Decoration Top-Left -->
+        <div class="hidden sm:block absolute top-6 left-4 w-24 h-24 bg-dot-matrix pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Subtle Background Watermark Ring -->
+        <!-- Subtle Bottom-Left Decorative Circle -->
         <div class="hidden xl:block absolute -bottom-24 -left-24 w-72 h-72 rounded-full border border-navy-900/[0.06] pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Floating Editorial Smartphone + Funnel PNG Accent (Bottom-Right of Hero Beige Zone) -->
+        <!-- ./hero-graphic.png Peeking Cleanly from Bottom-Right Edge of Beige Column -->
         <img
           src="./hero-graphic.png"
           alt=""
           aria-hidden="true"
           onerror="this.style.display='none'"
-          class="hidden xl:block animate-float-slow absolute -bottom-6 right-4 w-56 h-56 object-contain mix-blend-multiply opacity-85 pointer-events-none select-none"
+          style="max-width: 220px;"
+          class="hidden md:block absolute -bottom-5 right-4 lg:right-6 w-full h-auto object-contain mix-blend-multiply pointer-events-none select-none z-10"
         />
 
         <div class="max-w-2xl w-full relative z-10">
-          <!-- Eyebrow Pill -->
+          <!-- Eyebrow Pill Badge -->
           <div class="inline-flex items-center gap-2 bg-beige-card border border-beige-border px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-navy-900 shadow-xs mb-6">
-            <span class="w-2 h-2 rounded-full bg-coral-500"></span>
-            Meta Ads · Google Ads · YouTube · TikTok · LinkedIn · Израиль 🇮🇱
+            <span class="w-2 h-2 rounded-full bg-coral-500 shrink-0"></span>
+            <span>Meta Ads • Google Ads • YouTube • TikTok • LinkedIn • Израиль 🇮🇱</span>
           </div>
 
-          <!-- H1 Headline -->
+          <!-- Main H1 Headline -->
           <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-navy-900 leading-[1.15] tracking-tight mb-5">
             Запуск рекламы и одностраничного сайта для малого бизнеса и мероприятий в Израиле
           </h1>
 
-          <!-- Subheadline -->
+          <!-- Subtitle -->
           <p class="text-base sm:text-lg text-navy-900/80 leading-relaxed mb-7">
             Настрою поток заявок в WhatsApp или на сайт — <strong class="text-navy-900 font-bold">без дорогих агентств за 4 000 ₪/мес и без слитого бюджета на кнопке «Продвигать»</strong>. 3+ года опыта на рынке Израиля (иврит, русский, английский).
           </p>
 
-          <!-- Niche Pills -->
-          <div class="flex flex-wrap gap-2 mb-8">
+          <!-- 4 Niche Pills -->
+          <div class="flex flex-wrap gap-2.5 mb-8">
             <span class="bg-beige-card border border-beige-border text-navy-900 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl">
               Локальные услуги и салоны
             </span>
@@ -210,45 +217,33 @@
             </span>
           </div>
 
-          <!-- Dual CTA Buttons -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <!-- Single Primary CTA Button ONLY (No second button) -->
+          <div class="flex items-center">
             <a
-              href="https://wa.me/972559575910"
-              data-wa-message="Здравствуйте, Гизем! Хочу обсудить запуск рекламы и лендинга в Израиле."
-              data-wa-source="Hero WhatsApp"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="js-whatsapp-btn inline-flex items-center justify-center gap-2.5 bg-coral-500 hover:bg-coral-600 text-white font-bold text-base px-7 py-4 rounded-xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5"
+              href="#lead-form"
+              onclick="scrollToLeadForm(event)"
+              class="inline-flex items-center justify-center bg-coral-500 hover:bg-coral-600 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5"
             >
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.184-1.359a9.923 9.923 0 0 0 4.847 1.258h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.903 9.903 0 0 0 12.031 2zm5.82 14.285c-.246.691-1.434 1.32-1.992 1.402-.508.078-1.152.109-1.859-.117-.43-.137-.98-.32-1.688-.625-2.973-1.285-4.914-4.277-5.063-4.477-.148-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.371.793-.371.199 0 .398.004.57.012.184.008.43-.07.672.512.246.594.84 2.055.914 2.203.074.148.125.32.023.52-.102.199-.152.32-.301.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.102 1.734.816 2.031.965.297.148.496.223.57.348.074.125.074.719-.172 1.41z"/></svg>
-              Написать в WhatsApp
-            </a>
-
-            <a
-              href="#pricing"
-              class="inline-flex items-center justify-center gap-2 bg-beige-card hover:bg-navy-900 hover:text-white text-navy-900 font-bold text-base px-7 py-4 rounded-xl border-2 border-navy-900 transition-colors"
-            >
-              Смотреть пакеты
-              <span aria-hidden="true">→</span>
+              Оставить заявку
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Right ~33% (4 of 12 cols): Deep Navy Vertical Panel with Coral Portrait Circle -->
+      <!-- Right ~33% (4 of 12 cols): Deep Navy Column (#112240) -->
       <div class="lg:col-span-4 relative bg-navy-grid text-white flex flex-col items-center justify-center py-12 px-6 sm:px-10 lg:border-l border-navy-800 overflow-hidden">
-        <!-- Coral Dot Matrix Accent Top-Right -->
-        <div class="absolute top-5 right-5 w-24 h-24 bg-dot-matrix-coral pointer-events-none" aria-hidden="true"></div>
+        <!-- Subtle Dot Matrix Decoration Top-Right -->
+        <div class="absolute top-6 right-5 w-24 h-24 bg-dot-matrix-coral pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Subtle Background Glow Behind Coral Circle -->
+        <!-- Subtle Ambient Glow Behind Portrait -->
         <div class="absolute w-72 h-72 rounded-full bg-coral-500/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
 
         <div class="w-full max-w-xs flex flex-col items-center text-center relative z-10">
-          <!-- Circular Coral Portrait Frame with Floating Badges -->
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-6 flex items-center justify-center">
-            <!-- Target Crosshair Badge (Top Left) -->
-            <div class="animate-float-slow absolute -top-2 -left-2 z-20 bg-navy-900/95 border border-coral-500/50 rounded-2xl p-2.5 shadow-lg" title="Точный таргетинг">
-              <svg class="w-7 h-7 text-coral-500" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <!-- Outer Subtle Navy Ring Around Solid #FF5A36 Coral Circle -->
+          <div class="relative w-60 h-60 sm:w-64 sm:h-64 mb-6 rounded-full border-2 border-white/15 bg-navy-800/35 flex items-center justify-center p-5">
+            <!-- Floating Coral-Bordered Target Badge Top-Left of Ring -->
+            <div class="animate-float-slow absolute top-1 left-1 z-20 bg-navy-900/95 border border-coral-500/60 rounded-2xl p-2.5 shadow-lg" title="Точный таргетинг">
+              <svg class="w-6 h-6 text-coral-500" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <circle cx="16" cy="16" r="11"/>
                 <circle cx="16" cy="16" r="6"/>
                 <circle cx="16" cy="16" r="1.8" fill="#FF5A36"/>
@@ -256,16 +251,16 @@
               </svg>
             </div>
 
-            <!-- Conversion Funnel Pill (Bottom Right) -->
-            <div class="animate-float-delayed absolute -bottom-2 -right-2 z-20 bg-beige-card border border-beige-border rounded-2xl px-3.5 py-2 shadow-xl flex items-center gap-2 text-navy-900">
+            <!-- White Pill Badge "Заявки 24/7" with Funnel Icon Bottom-Right of Circle -->
+            <div class="animate-float-delayed absolute bottom-3 right-0 z-20 bg-beige-card border border-beige-border rounded-full px-3.5 py-1.5 shadow-xl flex items-center gap-1.5 text-navy-900">
               <svg class="w-4 h-4 text-coral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M3 4H21L14 13V19L10 21V13L3 4Z" stroke-linejoin="round"/>
               </svg>
               <span class="font-display text-xs font-extrabold">Заявки 24/7</span>
             </div>
 
-            <!-- Portrait inside Coral (#FF5A36) Circle with graceful fallback -->
-            <div class="w-full h-full rounded-full bg-coral-500 overflow-hidden shadow-2xl shadow-black/35 ring-4 ring-white/15 flex items-center justify-center">
+            <!-- Inner Solid #FF5A36 Coral Circle Containing ./gizem.png -->
+            <div class="w-full h-full rounded-full bg-coral-500 overflow-hidden shadow-2xl shadow-black/40 flex items-center justify-center">
               <img
                 id="founder-photo"
                 src="./gizem.png"
@@ -274,20 +269,22 @@
                 onerror="this.style.display='none'; document.getElementById('founder-fallback').classList.remove('hidden');"
               />
               <div id="founder-fallback" class="hidden flex flex-col items-center justify-center p-4">
-                <div class="w-20 h-20 rounded-full bg-navy-900 border-2 border-white/25 flex items-center justify-center font-display text-2xl font-extrabold text-white mb-2">
+                <div class="w-16 h-16 rounded-full bg-navy-900 border-2 border-white/25 flex items-center justify-center font-display text-xl font-extrabold text-white mb-2">
                   GO
                 </div>
-                <span class="text-xs font-bold uppercase tracking-wider text-white bg-navy-900/80 px-3 py-1 rounded-full">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-white bg-navy-900/80 px-2.5 py-1 rounded-full">
                   Гизем · Ozzo Ads
                 </span>
               </div>
             </div>
           </div>
 
-          <!-- Founder Trust Badge -->
+          <!-- Coral-Tinted Pill Badge -->
           <div class="inline-flex items-center gap-1.5 bg-coral-500/20 border border-coral-500/40 text-coral-100 text-xs font-bold px-3.5 py-1 rounded-full mb-2.5">
-            <span>★</span> Гизем · Ozzo Ads · 3+ года в Израиле
+            <span>★</span> Гизем • Ozzo Ads • 3+ года в Израиле
           </div>
+
+          <!-- Heading & Subtitle -->
           <h2 class="font-display text-xl font-extrabold text-white mb-1">
             Личный запуск и ведение
           </h2>
@@ -295,13 +292,14 @@
             Работаете напрямую со специалистом без агентской наценки
           </p>
 
+          <!-- Two Navy Info Cards Below -->
           <div class="w-full space-y-2.5 text-left">
-            <div class="bg-navy-800/90 border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-white flex items-center gap-2.5">
-              <span class="text-coral-500 font-bold">🌐</span>
+            <div class="bg-navy-800/90 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-white flex items-center gap-2.5">
+              <span class="text-coral-500 text-base leading-none" aria-hidden="true">🌐</span>
               <span>Иврит • Русский • Английский</span>
             </div>
-            <div class="bg-navy-800/90 border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2.5">
-              <span class="text-coral-500 font-bold">⚡</span>
+            <div class="bg-navy-800/90 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2.5">
+              <span class="text-coral-500 text-base leading-none" aria-hidden="true">⚡</span>
               <span>Лендинги, пиксели и офлайн-конверсии</span>
             </div>
           </div>
@@ -310,19 +308,16 @@
     </div>
   </section>
 
-  <!-- Section 2: "Кому подойдёт" (4 Ivory Cards + Editorial Target Bullseye Background Illustration) -->
+  <!-- Section 2: Кому подойдёт (#audience) -->
   <section id="audience" class="relative py-16 sm:py-24 overflow-hidden">
-    <!-- Editorial Target Bullseye + Paper Airplane PNG Illustration (Top-Right Background Accent) -->
+    <!-- ./target-graphic.png Accent -->
     <img
       src="./target-graphic.png"
       alt=""
       aria-hidden="true"
       onerror="this.style.display='none'"
-      class="hidden md:block animate-float-slow absolute -top-6 right-4 lg:right-12 w-56 lg:w-72 h-56 lg:h-72 object-contain mix-blend-multiply opacity-85 pointer-events-none select-none"
+      class="hidden md:block animate-float-slow absolute -top-6 right-4 lg:right-12 w-56 lg:w-64 h-auto object-contain mix-blend-multiply opacity-85 pointer-events-none select-none"
     />
-
-    <!-- Subtle Dot Matrix Bottom-Left -->
-    <div class="hidden lg:block absolute bottom-6 left-8 w-28 h-28 bg-dot-matrix pointer-events-none" aria-hidden="true"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-2xl mb-12">
@@ -337,99 +332,73 @@
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 1: Локальный бизнес и услуги -->
-        <div class="relative bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card hover:border-coral-500/60 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 13L9 6H23L26 13" stroke="#112240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M5 13C5 15.2 6.8 17 9 17C11.2 17 13 15.2 13 13C13 15.2 14.8 17 17 17C19.2 17 21 15.2 21 13C21 15.2 22.8 17 25 17C26.5 17 27.5 15.8 27.5 14" stroke="#FF5A36" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M8 17V26H24V17" stroke="#112240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="13" y="20" width="6" height="6" rx="1" stroke="#FF5A36" stroke-width="2"/>
-              </svg>
+      <div class="grid md:grid-cols-2 gap-7">
+        <!-- Card 1: Локальные услуги и специалисты в Израиле -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-7 sm:p-8 editorial-card hover:border-coral-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 13L9 6H23L26 13" stroke="#112240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5 13C5 15.2 6.8 17 9 17C11.2 17 13 15.2 13 13C13 15.2 14.8 17 17 17C19.2 17 21 15.2 21 13C21 15.2 22.8 17 25 17C26.5 17 27.5 15.8 27.5 14" stroke="#FF5A36" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M8 17V26H24V17" stroke="#112240" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="13" y="20" width="6" height="6" rx="1" stroke="#FF5A36" stroke-width="2"/>
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-bold text-navy-900/35">01</span>
             </div>
-            <span class="text-xs font-extrabold text-navy-900/25 font-display">01</span>
+
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-3">
+              Локальные услуги и специалисты в Израиле
+            </h3>
+            <p class="text-sm sm:text-base text-navy-900/75 leading-relaxed mb-5">
+              Салоны красоты, клиники, бьюти-мастера, ремонт и сервис, врачи, психологи, юристы и консультанты. Для тех, кто устал слышать от агентств чеки по 4 000 ₪/мес или сливать бюджет на кнопку «Продвигать», а хочет понятный поток заявок.
+            </p>
           </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Локальный бизнес и услуги</h3>
-          <p class="text-sm text-navy-900/75 leading-relaxed">
-            Клиники, салоны, мастера и эксперты, которые устали слышать от агентств чеки по 4 000 ₪/мес и хотят стабильные заявки в WhatsApp.
-          </p>
+
+          <div class="pt-4 border-t border-beige-border flex flex-wrap gap-2 text-xs font-semibold text-navy-900/80">
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Салоны и клиники</span>
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Мастера и сервис</span>
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Эксперты и консультанты</span>
+          </div>
         </div>
 
-        <!-- Card 2: Курсы, вебинары и билеты -->
-        <div class="relative bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card hover:border-coral-500/60 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="5" y="9" width="22" height="14" rx="2.5" stroke="#112240" stroke-width="2.2"/>
-                <path d="M12 9V23" stroke="#FF5A36" stroke-width="2.2" stroke-dasharray="3 3"/>
-                <circle cx="20" cy="14" r="2" fill="#FF5A36"/>
-                <path d="M17 19H23" stroke="#112240" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+        <!-- Card 2: Онлайн-курсы, вебинары и мероприятия -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-7 sm:p-8 editorial-card hover:border-coral-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="5" y="9" width="22" height="14" rx="2.5" stroke="#112240" stroke-width="2.2"/>
+                  <path d="M12 9V23" stroke="#FF5A36" stroke-width="2.2" stroke-dasharray="3 3"/>
+                  <circle cx="20" cy="14" r="2" fill="#FF5A36"/>
+                  <path d="M17 19H23" stroke="#112240" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-bold text-navy-900/35">02</span>
             </div>
-            <span class="text-xs font-extrabold text-navy-900/25 font-display">02</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Курсы, вебинары и билеты</h3>
-          <p class="text-sm text-navy-900/75 leading-relaxed">
-            Организаторам мероприятий, концертов и обучения, когда нужно быстро собрать регистрации или распродать зал к конкретной дате.
-          </p>
-        </div>
 
-        <!-- Card 3: После кнопки «Продвигать» -->
-        <div class="relative bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card hover:border-coral-500/60 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="5" y="10" width="22" height="12" rx="6" stroke="#112240" stroke-width="2.2"/>
-                <path d="M11 16H17" stroke="#112240" stroke-width="2" stroke-linecap="round"/>
-                <path d="M7 25L25 7" stroke="#FF5A36" stroke-width="2.4" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="text-xs font-extrabold text-navy-900/25 font-display">03</span>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-3">
+              Онлайн-курсы, вебинары и мероприятия
+            </h3>
+            <p class="text-sm sm:text-base text-navy-900/75 leading-relaxed mb-5">
+              Организаторам концертов, семинаров, мастер-классов и авторам обучающих программ. Быстро собираем посадочную страницу, подключаем пиксели и офлайн-конверсии, запускаем набор участников, прогрев и продажу билетов к конкретной дате.
+            </p>
           </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">После кнопки «Продвигать»</h3>
-          <p class="text-sm text-navy-900/75 leading-relaxed">
-            Потратили бюджет в Instagram/Facebook, получили лайки и пустые вопросы «сколько стоит?», но не увидели реальных записей и оплат.
-          </p>
-        </div>
 
-        <!-- Card 4: Тем, у кого ещё нет сайта -->
-        <div class="relative bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card hover:border-coral-500/60 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl bg-coral-100 border border-coral-500/20 flex items-center justify-center">
-              <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="5" y="6" width="22" height="20" rx="3" stroke="#112240" stroke-width="2.2"/>
-                <path d="M5 12H27" stroke="#112240" stroke-width="2"/>
-                <circle cx="8.5" cy="9" r="1" fill="#FF5A36"/>
-                <circle cx="11.5" cy="9" r="1" fill="#112240"/>
-                <path d="M11 18L15 21L21 15" stroke="#FF5A36" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="text-xs font-extrabold text-navy-900/25 font-display">04</span>
+          <div class="pt-4 border-t border-beige-border flex flex-wrap gap-2 text-xs font-semibold text-navy-900/80">
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Набор на вебинары и курсы</span>
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Продажа билетов</span>
+            <span class="bg-beige-base border border-beige-border px-3 py-1 rounded-lg">Прогрев аудитории</span>
           </div>
-          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Тем, у кого ещё нет сайта</h3>
-          <p class="text-sm text-navy-900/75 leading-relaxed">
-            Не нужно ждать месяцами и платить тысячи шекелей за разработку: продающий 1-страничный лендинг уже входит в пакет запуска.
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: "Три понятных пакета" -->
+  <!-- Section 3: Тарифы (#pricing) -->
   <section id="pricing" class="relative py-16 sm:py-24 bg-beige-soft/80 border-y border-beige-border overflow-hidden">
-    <!-- Subtle Coral Dot Matrix Bottom-Left -->
     <div class="hidden md:block absolute bottom-6 left-6 w-28 h-28 bg-dot-matrix-coral pointer-events-none" aria-hidden="true"></div>
-
-    <!-- Subtle Editorial Smartphone + Funnel Watermark Top-Right -->
-    <img
-      src="./hero-graphic.png"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-      class="hidden lg:block absolute -top-10 right-6 w-60 h-60 object-contain mix-blend-multiply opacity-25 pointer-events-none select-none"
-    />
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-2xl mb-12">
@@ -440,115 +409,100 @@
           Три понятных пакета
         </h2>
         <p class="text-navy-900/75 text-base">
-          Прозрачная стоимость без скрытых платежей и обязательных контрактов на полгода.
+          Прозрачная стоимость без скрытых комиссий и обязательных контрактов на полгода.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-3 gap-7 items-stretch">
-        <!-- Пакет 1: Разбор и план старта — 500 ₪ -->
+        <!-- Tier 1: Check & Plan — 500 ₪ -->
         <div class="bg-beige-card border border-beige-border rounded-2xl p-7 flex flex-col justify-between editorial-card transition-all">
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-beige-base border border-beige-border flex items-center justify-center">
-                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="12.5" cy="12.5" r="7" stroke="#112240" stroke-width="2.2"/>
-                  <path d="M18 18L24 24" stroke="#FF5A36" stroke-width="2.4" stroke-linecap="round"/>
-                  <path d="M10 12.5H15M12.5 10V15" stroke="#FF5A36" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-navy-900/60 bg-beige-sand px-3 py-1 rounded-full">Аудит + Стратегия</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-900/65 bg-beige-sand px-3 py-1 rounded-full">Аудит + Стратегия</span>
+              <span class="font-mono text-xs font-bold text-navy-900/40">01</span>
             </div>
 
-            <h3 class="font-display text-xl font-bold text-navy-900 mb-1.5">Разбор и план старта</h3>
-            <p class="text-sm text-navy-900/70 mb-5">Проверка ниши, расчёт бюджета и пошаговый план</p>
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-6">
-              500 ₪ <span class="text-sm font-normal text-navy-900/60">/ разово</span>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-1.5">Check & Plan</h3>
+            <p class="text-sm text-navy-900/70 mb-5">Экспресс-аудит и пошаговый план старта</p>
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-navy-900 mb-6">
+              500 ₪ <span class="font-sans text-sm font-normal text-navy-900/60">/ разово</span>
             </div>
 
             <ul class="space-y-3.5 text-sm text-navy-900/85 mb-8">
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Глубокий аудит вашего предложения, соцсетей или текущей рекламы</span>
+                <span>Экспресс-аудит текущего рекламного кабинета, соцсетей или сайта</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Анализ конкурентов в Израиле (на иврите, русском и английском)</span>
+                <span>Разбор точек слива бюджета и проверка воронки продаж</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Расчёт рекламного бюджета и прогнозируемой цены заявки (CPL)</span>
+                <span>Расчёт рекламного бюджета под рынок Израиля (иврит, русский, английский)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
                 <span>Пошаговый план запуска: площадки, офферы и структура лендинга</span>
-              </li>
-              <li class="flex items-start gap-2.5 bg-coral-100/80 border border-coral-500/25 rounded-xl p-3 text-navy-900">
-                <span class="text-coral-500 font-bold">★</span>
-                <span><strong>Зачёт 500 ₪</strong> в стоимость запуска при переходе в Easy Start</span>
               </li>
             </ul>
           </div>
 
           <button
             type="button"
-            onclick="selectPackageAndScroll('Разбор и план старта — 500 ₪')"
+            onclick="selectPackageAndScroll('Check & Plan — 500 ₪')"
             class="w-full py-3.5 px-5 rounded-xl bg-beige-soft hover:bg-navy-900 hover:text-white border border-navy-900/20 text-navy-900 font-bold text-sm transition-colors cursor-pointer"
           >
-            Заказать разбор
+            Выбрать Check & Plan
           </button>
         </div>
 
-        <!-- Пакет 2 (Featured): Easy Start + месяц сопровождения — 1 000 ₪ -->
+        <!-- Tier 2 (Highlighted Most Popular): Easy Start + 1 месяц ведения — 1 000 ₪ -->
         <div class="relative bg-beige-card border-2 border-coral-500 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl">
-          <!-- Deep Navy Header with Coral Rocket SVG -->
-          <div class="bg-navy-grid text-white px-7 py-5 relative">
+          <div class="bg-navy-grid text-white px-7 py-5">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="inline-block bg-coral-500 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1 rounded-full">
-                Чаще всего выбирают
+                Самый популярный
               </span>
-              <svg class="w-7 h-7 text-coral-500 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M16 4C11 6 8 11 8 16L12 20C17 20 22 17 24 12C24.5 9 23 5.5 22.5 5C22 4.5 19 3.5 16 4Z" stroke="#FF5A36" stroke-width="2" stroke-linejoin="round"/>
-                <circle cx="16.5" cy="11.5" r="2" fill="#FFFFFF"/>
-                <path d="M6 22L10 18M4 17L8 15M11 24L13 20" stroke="#FF5A36" stroke-width="2" stroke-linecap="round"/>
-              </svg>
+              <span class="font-mono text-xs font-bold text-white/50">02</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mb-1">Easy Start + месяц сопровождения</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Полный запуск под ключ и 30 дней личного ведения</p>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Easy Start + 1 месяц ведения</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Полный запуск под ключ и 30 дней личного сопровождения</p>
           </div>
 
           <div class="p-7 flex-1 flex flex-col justify-between">
             <div>
-              <div class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-6">
-                1 000 ₪ <span class="text-sm font-normal text-navy-900/60">/ запуск + 1 мес.</span>
+              <div class="font-mono text-3xl sm:text-4xl font-bold text-navy-900 mb-6">
+                1 000 ₪ <span class="font-sans text-sm font-normal text-navy-900/60">/ запуск + 1 мес.</span>
               </div>
 
               <ul class="space-y-3.5 text-sm text-navy-900/85 mb-8">
                 <li class="flex items-start gap-2.5">
                   <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                  <span>Одностраничный <strong>лендинг под ключ</strong> с формой заявки и кнопкой WhatsApp</span>
+                  <span>Одностраничный <strong>продающий лендинг</strong> с формой заявки</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                  <span>Креативы и тексты на <strong>иврите, русском и английском</strong></span>
+                  <span>Рекламные креативы и тексты (иврит, русский, английский)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                  <span>Настройка <strong>Meta, Google, YouTube, TikTok или LinkedIn</strong></span>
+                  <span>Настройка <strong>Meta, Google, TikTok, YouTube или LinkedIn</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                  <span>Установка <strong>Meta Pixel и офлайн-конверсий</strong> для обучения на реальных продажах</span>
+                  <span>Подключение <strong>пикселя и офлайн-конверсий</strong></span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                  <span><strong>30 дней личного ведения</strong> и поддержки в WhatsApp</span>
+                  <span><strong>1 месяц личного ведения</strong> и оптимизации</span>
                 </li>
               </ul>
             </div>
 
             <button
               type="button"
-              onclick="selectPackageAndScroll('Easy Start + месяц сопровождения — 1 000 ₪')"
+              onclick="selectPackageAndScroll('Easy Start — 1 000 ₪')"
               class="w-full py-4 px-5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-lg shadow-coral-500/25 transition-all cursor-pointer"
             >
               Выбрать Easy Start
@@ -556,211 +510,61 @@
           </div>
         </div>
 
-        <!-- Пакет 3: Ежемесячное ведение рекламы — 1 500 ₪ / мес -->
+        <!-- Tier 3: Ведение рекламы — 1 500 ₪/мес -->
         <div class="bg-beige-card border border-beige-border rounded-2xl p-7 flex flex-col justify-between editorial-card transition-all">
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-beige-base border border-beige-border flex items-center justify-center">
-                <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M5 22H23" stroke="#112240" stroke-width="2" stroke-linecap="round"/>
-                  <rect x="7" y="14" width="3.5" height="8" rx="1" fill="#112240"/>
-                  <rect x="12.5" y="10" width="3.5" height="12" rx="1" fill="#112240"/>
-                  <rect x="18" y="6" width="3.5" height="16" rx="1" fill="#FF5A36"/>
-                </svg>
-              </div>
-              <span class="text-xs font-bold uppercase tracking-wider text-navy-900/60 bg-beige-sand px-3 py-1 rounded-full">Рост и масштаб</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-900/65 bg-beige-sand px-3 py-1 rounded-full">Рост и масштаб</span>
+              <span class="font-mono text-xs font-bold text-navy-900/40">03</span>
             </div>
 
-            <h3 class="font-display text-xl font-bold text-navy-900 mb-1.5">Ежемесячное ведение рекламы</h3>
-            <p class="text-sm text-navy-900/70 mb-5">Постоянная оптимизация, тесты и масштабирование</p>
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-6">
-              1 500 ₪ <span class="text-sm font-normal text-navy-900/60">/ мес</span>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-1.5">Ведение рекламы</h3>
+            <p class="text-sm text-navy-900/70 mb-5">Ежемесячная оптимизация и масштабирование заявок</p>
+            <div class="font-mono text-3xl sm:text-4xl font-bold text-navy-900 mb-6">
+              1 500 ₪ <span class="font-sans text-sm font-normal text-navy-900/60">/ мес</span>
             </div>
 
             <ul class="space-y-3.5 text-sm text-navy-900/85 mb-8">
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Постоянная оптимизация кампаний в Meta, Google, YouTube, TikTok и LinkedIn</span>
+                <span>Ежемесячная оптимизация кампаний в Meta, Google, TikTok, YouTube и LinkedIn</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Регулярные A/B тесты креативов, офферов и целевых аудиторий</span>
+                <span>Регулярное тестирование новых рекламных связок и креативов</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Снижение стоимости заявки (CPL) и масштабирование рабочих связок</span>
+                <span>Масштабирование заявок и снижение стоимости лида (CPL)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Еженедельная сводка по расходам, заявкам и продажам</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-coral-500 font-bold mt-0.5">✓</span>
-                <span>Прямая связь со мной в WhatsApp без менеджеров и посредников</span>
+                <span>Прозрачная аналитика по расходам, заявкам и реальным продажам</span>
               </li>
             </ul>
           </div>
 
           <button
             type="button"
-            onclick="selectPackageAndScroll('Ежемесячное ведение рекламы — 1 500 ₪ / мес')"
+            onclick="selectPackageAndScroll('Ведение — 1 500 ₪/мес')"
             class="w-full py-3.5 px-5 rounded-xl bg-beige-soft hover:bg-navy-900 hover:text-white border border-navy-900/20 text-navy-900 font-bold text-sm transition-colors cursor-pointer"
           >
-            Обсудить ведение
+            Выбрать ведение
           </button>
         </div>
       </div>
 
-      <!-- Transparent Ownership & Budget Note -->
+      <!-- Explicit Note on Ad Spend & Domain -->
       <div class="mt-8 bg-beige-card border border-beige-border border-l-4 border-l-coral-500 rounded-xl p-5 text-sm text-navy-900/80 leading-relaxed shadow-xs">
-        Цены указаны за мою работу в шекелях (₪). Рекламный бюджет оплачивается вами напрямую в Meta / Google с вашей карты, а домен и хостинг для нового сайта (около 40–60 ₪/год) оформляются напрямую на вас и полностью принадлежат вам.
+        <strong class="text-navy-900">Важно:</strong> стоимость пакетов указана только за мою работу в шекелях (₪). Рекламный бюджет оплачивается клиентом напрямую в рекламные кабинеты (Meta, Google и др.) с вашей карты, а домен и хостинг для лендинга (около 40–60 ₪/год) регистрируются отдельно на ваше имя и полностью принадлежат вам.
       </div>
     </div>
   </section>
 
-  <!-- Section 4: "Бесплатный экспресс-разбор (15 минут)" Callout Banner -->
-  <section class="py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="relative bg-navy-grid text-white rounded-3xl p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 shadow-xl border border-navy-800 overflow-hidden">
-        <!-- Decorative Coral Upward Growth Graphic -->
-        <img
-          src="./growth-arrow.png"
-          alt=""
-          aria-hidden="true"
-          onerror="this.style.display='none'"
-          class="hidden md:block absolute right-64 -bottom-4 w-48 h-32 object-contain opacity-35 pointer-events-none select-none"
-        />
-
-        <div class="max-w-2xl relative z-10">
-          <span class="inline-flex items-center gap-1.5 text-coral-500 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
-            <span>✦</span> Первый шаг без обязательств
-          </span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">
-            Бесплатный экспресс-разбор (15 минут)
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Напишите мне в WhatsApp пару слов о вашем бизнесе, курсе или предстоящем мероприятии. Я посмотрю вашу текущую точку А и честно скажу, какая площадка и формат запуска дадут заявки быстрее всего. Ни к чему не обязывает.
-          </p>
-        </div>
-
-        <a
-          href="https://wa.me/972559575910"
-          data-wa-message="Здравствуйте, Гизем! Хочу записаться на бесплатный экспресс-разбор (15 минут)."
-          data-wa-source="Express 15m Banner"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="js-whatsapp-btn relative z-10 shrink-0 inline-flex items-center justify-center gap-2.5 bg-coral-500 hover:bg-coral-600 text-white font-bold text-base px-7 py-4 rounded-xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5 w-full sm:w-auto"
-        >
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.184-1.359a9.923 9.923 0 0 0 4.847 1.258h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.903 9.903 0 0 0 12.031 2zm5.82 14.285c-.246.691-1.434 1.32-1.992 1.402-.508.078-1.152.109-1.859-.117-.43-.137-.98-.32-1.688-.625-2.973-1.285-4.914-4.277-5.063-4.477-.148-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.371.793-.371.199 0 .398.004.57.012.184.008.43-.07.672.512.246.594.84 2.055.914 2.203.074.148.125.32.023.52-.102.199-.152.32-.301.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.102 1.734.816 2.031.965.297.148.496.223.57.348.074.125.074.719-.172 1.41z"/></svg>
-          Написать в WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: "Как проходит работа" (4-step timeline with editorial target & dashed line) -->
-  <section id="process" class="relative py-16 sm:py-24 overflow-hidden">
-    <!-- Subtle Target Graphic Watermark on Right -->
-    <img
-      src="./target-graphic.png"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-      class="hidden lg:block absolute bottom-4 right-8 w-52 h-52 object-contain mix-blend-multiply opacity-20 pointer-events-none select-none"
-    />
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="max-w-2xl mb-12">
-        <span class="inline-flex items-center gap-1.5 text-coral-500 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
-          <span>✦</span> Этапы работы
-        </span>
-        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight mb-3">
-          Как проходит работа
-        </h2>
-        <p class="text-navy-900/75 text-base">
-          Быстрый и прозрачный запуск без бюрократии — от первого сообщения до первых заявок.
-        </p>
-      </div>
-
-      <div class="relative">
-        <!-- Dashed SVG Progress Line on Desktop -->
-        <svg class="hidden lg:block absolute top-11 left-12 right-12 w-[calc(100%-6rem)] h-6 text-coral-500/45 pointer-events-none z-0" viewBox="0 0 1000 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12H1000" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/>
-        </svg>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-          <!-- Step 1 -->
-          <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-display text-base font-extrabold flex items-center justify-center shadow-xs">
-                01
-              </div>
-              <svg class="w-6 h-6 text-coral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Созвон / переписка 15 мин</h3>
-            <p class="text-sm text-navy-900/75 leading-relaxed">
-              Уточняем нишу, цель, географию по Израилю, языки рекламы (иврит, русский, английский) и выбираем площадки.
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-display text-base font-extrabold flex items-center justify-center shadow-xs">
-                02
-              </div>
-              <svg class="w-6 h-6 text-coral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Анкета и материалы</h3>
-            <p class="text-sm text-navy-900/75 leading-relaxed">
-              Вы отвечаете на 7–10 простых вопросов об услуге, курсе или событии и скидываете фото или видео.
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-display text-base font-extrabold flex items-center justify-center shadow-xs">
-                03
-              </div>
-              <svg class="w-6 h-6 text-coral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Сборка лендинга, креативов и пикселей за 3–5 дней</h3>
-            <p class="text-sm text-navy-900/75 leading-relaxed">
-              Делаю 1-страничный сайт, креативы, подключаю пиксели и офлайн-конверсии и запускаю кампании.
-            </p>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
-            <div class="flex items-center justify-between mb-4">
-              <div class="w-11 h-11 rounded-xl bg-coral-500 text-white font-display text-base font-extrabold flex items-center justify-center shadow-xs">
-                04
-              </div>
-              <svg class="w-6 h-6 text-coral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Месяц ведения и контроля цифр</h3>
-            <p class="text-sm text-navy-900/75 leading-relaxed">
-              Отслеживаем стоимость каждой заявки и продажи, отключаем лишнее и масштабируем лучшие связки.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: "Примеры результатов" (30% Deep Navy Left / 70% Warm Beige Right Vertical Split) -->
-  <section id="cases" class="border-y border-beige-border">
+  <!-- Section 4: Примеры результатов (#results) — 30% Deep Navy Left / 70% Warm Beige Right Vertical Split -->
+  <section id="results" class="border-b border-beige-border">
     <div class="grid lg:grid-cols-12">
-      <!-- Left 30% (4 of 12 cols): Deep Navy Column with Glowing Coral Growth Arrow PNG -->
+      <!-- Left 30% (4 of 12 cols): Deep Navy Column with ./growth-arrow.png -->
       <div class="lg:col-span-4 relative bg-navy-grid text-white py-14 px-5 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-8 flex flex-col justify-between overflow-hidden">
         <div class="relative z-10">
           <p class="text-coral-500 font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
@@ -773,8 +577,7 @@
             Реальные показатели по запускам курсов, вебинаров и продажи билетов на рынке Израиля.
           </p>
 
-          <!-- Translucent Checklist Box -->
-          <div class="bg-navy-800/80 border border-white/15 rounded-2xl p-5 space-y-3 text-xs sm:text-sm text-slate-200 shadow-inner">
+          <div class="bg-navy-800/80 border border-white/15 rounded-2xl p-5 space-y-3 text-xs sm:text-sm text-slate-200">
             <div class="flex items-center gap-2.5">
               <span class="text-coral-500 font-bold">✓</span>
               <span>3+ года опыта в Израиле</span>
@@ -790,25 +593,21 @@
           </div>
         </div>
 
-        <!-- Glowing Coral Growth Arrow PNG + SVG Fallback at Bottom-Left/Right -->
+        <!-- ./growth-arrow.png in Bottom of Navy Panel -->
         <div class="mt-8 relative h-24 flex items-end justify-start lg:justify-end" aria-hidden="true">
           <img
             src="./growth-arrow.png"
             alt=""
-            onerror="this.style.display='none'; document.getElementById('cases-arrow-fallback').classList.remove('hidden');"
+            onerror="this.style.display='none'"
             class="w-40 h-24 object-contain drop-shadow-[0_10px_20px_rgba(255,90,54,0.3)]"
           />
-          <svg id="cases-arrow-fallback" class="hidden w-32 h-16" viewBox="0 0 130 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 58L44 34L70 46L116 12" stroke="#FF5A36" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M98 12H116V30" stroke="#FF5A36" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
         </div>
       </div>
 
-      <!-- Right 70% (8 of 12 cols): Warm Cream-Beige Grid with 3 Ivory Cards & Warm Sand Metric Boxes -->
+      <!-- Right 70% (8 of 12 cols): Warm Beige Area with 3 Ivory Case Cards -->
       <div class="lg:col-span-8 bg-beige-grid py-14 px-4 sm:px-8 lg:px-10 xl:px-12 flex items-center">
         <div class="grid md:grid-cols-3 gap-6 w-full items-stretch">
-          <!-- Card 1: Онлайн-курс по философии · Израиль (иврит) -->
+          <!-- Case 1: Онлайн-курс по философии • Израиль (иврит) -->
           <div class="bg-beige-card border border-beige-border rounded-2xl p-6 flex flex-col justify-between editorial-card transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -818,41 +617,29 @@
                 <span class="text-xs font-semibold text-navy-900/70">Израиль 🇮🇱</span>
               </div>
 
-              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-1">
-                Онлайн-курс по философии · Израиль (иврит)
+              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-4">
+                Онлайн-курс по философии • Израиль (иврит)
               </h3>
-              <p class="text-xs text-navy-900/65 mb-4">Израиль (иврит)</p>
 
               <div class="grid grid-cols-2 gap-2.5 mb-5">
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-lg font-extrabold text-navy-900">35 оплат</div>
+                  <div class="font-mono text-lg font-bold text-navy-900">35 оплат</div>
                   <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">целевых покупок курса</div>
                 </div>
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-lg font-extrabold text-coral-500">15 ₪</div>
-                  <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">за продажу</div>
+                  <div class="font-mono text-lg font-bold text-coral-500">15 ₪</div>
+                  <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">стоимость продажи</div>
                 </div>
               </div>
             </div>
 
             <div class="pt-3 border-t border-beige-border text-xs text-navy-900/80 leading-relaxed">
-              <div class="flex items-center justify-between mb-1">
-                <span class="inline-flex items-center gap-1.5 font-bold text-navy-900">
-                  <svg class="w-4 h-4 text-coral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7.5"/>
-                    <path d="M10 6.5V13.5M6.5 10H13.5" stroke-linecap="round"/>
-                  </svg>
-                  Что сделано:
-                </span>
-                <svg class="w-6 h-4 text-navy-900/45" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M2 13L8 8L13 10L21 3M17 3H21V7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <p>Лендинг, настройка пикселей, креативы и таргетинг в Meta Ads.</p>
+              <span class="font-bold text-navy-900 block mb-1">Что сделано:</span>
+              <p>Лендинг, настройка пикселей, креативы и таргетинг.</p>
             </div>
           </div>
 
-          <!-- Card 2: Билеты на музыкальный концерт · Израиль -->
+          <!-- Case 2: Билеты на музыкальный концерт • Израиль -->
           <div class="bg-beige-card border border-beige-border rounded-2xl p-6 flex flex-col justify-between editorial-card transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -862,42 +649,29 @@
                 <span class="text-xs font-semibold text-navy-900/70">Израиль 🇮🇱</span>
               </div>
 
-              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-1">
-                Билеты на музыкальный концерт · Израиль
+              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-4">
+                Билеты на музыкальный концерт • Израиль
               </h3>
-              <p class="text-xs text-navy-900/65 mb-4">Израиль</p>
 
               <div class="grid grid-cols-2 gap-2.5 mb-5">
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-base font-extrabold text-navy-900 leading-tight">75% зала продано</div>
-                  <div class="text-[11px] text-navy-900/65 leading-tight mt-1">за месяц до даты · билет 169 ₪</div>
+                  <div class="font-mono text-base font-bold text-navy-900 leading-tight">75% зала продано</div>
+                  <div class="text-[11px] text-navy-900/65 leading-tight mt-1">за месяц до даты • билет 169 ₪</div>
                 </div>
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-lg font-extrabold text-coral-500">35 ₪</div>
+                  <div class="font-mono text-lg font-bold text-coral-500">35 ₪</div>
                   <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">цена за продажу</div>
                 </div>
               </div>
             </div>
 
             <div class="pt-3 border-t border-beige-border text-xs text-navy-900/80 leading-relaxed">
-              <div class="flex items-center justify-between mb-1">
-                <span class="inline-flex items-center gap-1.5 font-bold text-navy-900">
-                  <svg class="w-4 h-4 text-coral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7.5"/>
-                    <path d="M10 6.5V13.5M6.5 10H13.5" stroke-linecap="round"/>
-                  </svg>
-                  Что сделано:
-                </span>
-                <svg class="w-6 h-4 text-navy-900/45" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M3 4H21V6.5C20.2 6.5 19.5 7.2 19.5 8C19.5 8.8 20.2 9.5 21 9.5V12H3V9.5C3.8 9.5 4.5 8.8 4.5 8C4.5 7.2 3.8 6.5 3 6.5V4Z" stroke-linejoin="round"/>
-                  <path d="M9 5V11" stroke-dasharray="2 2"/>
-                </svg>
-              </div>
+              <span class="font-bold text-navy-900 block mb-1">Что сделано:</span>
               <p>Продающий лендинг, настройка пикселей, креативы и таргетинг.</p>
             </div>
           </div>
 
-          <!-- Card 3: Вебинар сексолога · Онлайн -->
+          <!-- Case 3: Вебинар сексолога • Онлайн-мероприятие -->
           <div class="bg-beige-card border border-beige-border rounded-2xl p-6 flex flex-col justify-between editorial-card transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
@@ -907,37 +681,24 @@
                 <span class="text-xs font-semibold text-navy-900/70">Регистрации</span>
               </div>
 
-              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-1">
-                Вебинар сексолога · Онлайн
+              <h3 class="font-display text-lg font-extrabold text-navy-900 leading-snug mb-4">
+                Вебинар сексолога • Онлайн-мероприятие
               </h3>
-              <p class="text-xs text-navy-900/65 mb-4">Онлайн-мероприятие</p>
 
               <div class="grid grid-cols-2 gap-2.5 mb-5">
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-lg font-extrabold text-navy-900">400</div>
-                  <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">регистраций</div>
+                  <div class="font-mono text-lg font-bold text-navy-900">400 регистраций</div>
+                  <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">целевых участников</div>
                 </div>
                 <div class="bg-beige-sand/65 border border-beige-border rounded-xl p-3">
-                  <div class="font-display text-lg font-extrabold text-coral-500">3.5 ₪</div>
+                  <div class="font-mono text-lg font-bold text-coral-500">3.5 ₪</div>
                   <div class="text-[11px] text-navy-900/65 leading-tight mt-0.5">за запись</div>
                 </div>
               </div>
             </div>
 
             <div class="pt-3 border-t border-beige-border text-xs text-navy-900/80 leading-relaxed">
-              <div class="flex items-center justify-between mb-1">
-                <span class="inline-flex items-center gap-1.5 font-bold text-navy-900">
-                  <svg class="w-4 h-4 text-coral-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7.5"/>
-                    <path d="M10 6.5V13.5M6.5 10H13.5" stroke-linecap="round"/>
-                  </svg>
-                  Что сделано:
-                </span>
-                <svg class="w-6 h-4 text-navy-900/45" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M3 2V14H21" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M6 10L10 6L14 8L19 3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
+              <span class="font-bold text-navy-900 block mb-1">Что сделано:</span>
               <p>Настройка кампании, создание креативов и таргетинг.</p>
             </div>
           </div>
@@ -946,20 +707,71 @@
     </div>
   </section>
 
-  <!-- Section 7: Interactive FAQ Accordion -->
-  <section id="faq" class="relative py-16 sm:py-24 bg-beige-soft/80 border-t border-beige-border overflow-hidden">
-    <!-- Decorative Right-Side Dot Matrix -->
-    <div class="hidden lg:block absolute top-14 right-10 w-28 h-28 bg-dot-matrix pointer-events-none" aria-hidden="true"></div>
+  <!-- Section 5: Как работаем (#process) — 4 Clean Steps -->
+  <section id="process" class="relative py-16 sm:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-2xl mb-12">
+        <span class="inline-flex items-center gap-1.5 text-coral-500 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
+          <span>✦</span> Этапы работы
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 tracking-tight mb-3">
+          Как работаем
+        </h2>
+        <p class="text-navy-900/75 text-base">
+          Быстрый и понятный запуск без агентской бюрократии — от разбора задачи до стабильных заявок.
+        </p>
+      </div>
 
-    <!-- Subtle Editorial Smartphone + Funnel Graphic Left Watermark -->
-    <img
-      src="./hero-graphic.png"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-      class="hidden xl:block absolute bottom-6 left-4 w-56 h-56 object-contain mix-blend-multiply opacity-25 pointer-events-none select-none"
-    />
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-mono text-base font-bold flex items-center justify-center mb-5">
+            1
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">1. Разбор и стратегия</h3>
+          <p class="text-sm text-navy-900/75 leading-relaxed">
+            Изучаем ваш продукт, аудиторию в Израиле и языки (иврит, русский, английский), выбираем площадки и согласуем оффер.
+          </p>
+        </div>
 
+        <!-- Step 2 -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-mono text-base font-bold flex items-center justify-center mb-5">
+            2
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">2. Сборка лендинга и аналитики</h3>
+          <p class="text-sm text-navy-900/75 leading-relaxed">
+            Создаём одностраничный продающий сайт, подключаем Meta Pixel, Google теги и настройку офлайн-конверсий.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white font-mono text-base font-bold flex items-center justify-center mb-5">
+            3
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">3. Запуск рекламы</h3>
+          <p class="text-sm text-navy-900/75 leading-relaxed">
+            Готовим креативы и тексты, настраиваем целевые аудитории и запускаем рекламные кампании за 3–5 рабочих дней.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-beige-card border border-beige-border rounded-2xl p-6 editorial-card transition-all">
+          <div class="w-11 h-11 rounded-xl bg-coral-500 text-white font-mono text-base font-bold flex items-center justify-center mb-5">
+            4
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-2">4. Месяц ведения и докрутки</h3>
+          <p class="text-sm text-navy-900/75 leading-relaxed">
+            Отслеживаем стоимость каждой заявки и продажи, отключаем неэффективные связки и усиливаем то, что приносит прибыль.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ (#faq) -->
+  <section id="faq" class="relative py-16 sm:py-24 bg-beige-soft/80 border-y border-beige-border overflow-hidden">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
       <div class="mb-10">
         <span class="inline-flex items-center gap-1.5 text-coral-500 font-bold text-xs sm:text-sm uppercase tracking-wider mb-2">
@@ -971,81 +783,58 @@
       </div>
 
       <div class="space-y-3.5">
-        <!-- Q1 -->
+        <!-- Q1: Ad budget & domain exclusions -->
         <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
           <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>У меня нет своего сайта. Это проблема?</span>
+            <span>Входит ли в стоимость рекламный бюджет и домен для сайта?</span>
             <span id="faq-icon-0" class="text-coral-500 text-xl font-bold shrink-0">+</span>
           </button>
           <div id="faq-body-0" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            Нет. В пакет <strong class="text-navy-900">Easy Start (1 000 ₪)</strong> уже входит создание аккуратного одностраничного сайта (лендинга) под вашу услугу, курс или мероприятие — с формой заявки, аналитикой и кнопкой WhatsApp.
+            Нет, тарифы (500 ₪ / 1 000 ₪ / 1 500 ₪) оплачиваются только за мою работу. Рекламный бюджет вы оплачиваете напрямую в Meta или Google со своей карты (для старта в Израиле обычно достаточно <strong class="text-navy-900">30–50 ₪ в день</strong>), а домен и хостинг (около 40–60 ₪/год) регистрируются на ваше имя и остаются в вашей собственности.
           </div>
         </div>
 
-        <!-- Q2 -->
+        <!-- Q2: Languages -->
         <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
           <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>Сколько нужно на сам рекламный бюджет в Израиле?</span>
+            <span>На каких языках вы делаете лендинги и рекламные объявления?</span>
             <span id="faq-icon-1" class="text-coral-500 text-xl font-bold shrink-0">+</span>
           </button>
           <div id="faq-body-1" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            Для локальных услуг в Израиле или теста вебинара обычно достаточно <strong class="text-navy-900">30–50 ₪ в день</strong> на старте. Точную сумму мы посчитаем перед запуском, а оплачивается бюджет напрямую вами с вашей карты в рекламный кабинет.
+            Я работаю на <strong class="text-navy-900">иврите, русском и английском языках</strong> (3+ года опыта именно на израильском рынке). Мы можем запустить кампанию на одном целевом языке или охватить сразу несколько языковых сегментов в Израиле.
           </div>
         </div>
 
-        <!-- Q3 -->
+        <!-- Q3: Offline conversions -->
         <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
           <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>На каких языках вы делаете рекламу и сайты?</span>
+            <span>Что такое офлайн-конверсии и зачем их настраивать?</span>
             <span id="faq-icon-2" class="text-coral-500 text-xl font-bold shrink-0">+</span>
           </button>
           <div id="faq-body-2" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            Я работаю на <strong class="text-navy-900">иврите, русском и английском</strong>. Можем запустить рекламу и лендинг на одном целевом языке или охватить сразу несколько сегментов аудитории в Израиле.
+            <strong class="text-navy-900">Офлайн-конверсии</strong> — это передача данных о реальных оплатах, записях на приём или целевых звонках обратно в рекламные системы Meta и Google. Алгоритмы начинают понимать, какие именно заявки превратились в деньги, и приводят больше платёжеспособных клиентов.
           </div>
         </div>
 
-        <!-- Q4 -->
+        <!-- Q4: Launch timeline -->
         <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
           <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>Кому принадлежат рекламный кабинет, пиксель и домен?</span>
+            <span>Сколько времени занимает запуск рекламы и лендинга?</span>
             <span id="faq-icon-3" class="text-coral-500 text-xl font-bold shrink-0">+</span>
           </button>
           <div id="faq-body-3" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            Только вам. Все рекламные аккаунты, пиксели и домен оформляются на вас, а я подключаюсь как специалист. После завершения работы вся система и накопленная аналитика остаются в вашей полной собственности.
-          </div>
-        </div>
-
-        <!-- Q5 -->
-        <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
-          <button type="button" onclick="toggleFaq(4)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>Что такое офлайн-конверсии и зачем они нужны?</span>
-            <span id="faq-icon-4" class="text-coral-500 text-xl font-bold shrink-0">+</span>
-          </button>
-          <div id="faq-body-4" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            <strong class="text-navy-900">Офлайн-конверсии</strong> — это передача данных о реальных продажах, записях на приём или звонках обратно в рекламные кабинеты Meta и Google. Алгоритмы начинают понимать, кто из оставивших заявку реально заплатил, и приводят больше таких же платёжеспособных клиентов.
-          </div>
-        </div>
-
-        <!-- Q6 -->
-        <div class="bg-beige-card border border-beige-border rounded-2xl overflow-hidden shadow-xs">
-          <button type="button" onclick="toggleFaq(5)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base hover:text-coral-500 transition-colors cursor-pointer">
-            <span>Почему запуск с вами лучше агентств за 4 000 ₪/мес и кнопки «Продвигать»?</span>
-            <span id="faq-icon-5" class="text-coral-500 text-xl font-bold shrink-0">+</span>
-          </button>
-          <div id="faq-body-5" class="hidden px-6 pb-5 text-sm sm:text-base text-navy-900/80 leading-relaxed border-t border-beige-border/70 pt-3">
-            Кнопка «Продвигать» в Instagram оптимизирует показы под лайки, а не под реальные заявки. А в крупном агентстве вы оплачиваете офис, менеджеров и передачу проекта новичку. За <strong class="text-navy-900">3+ года работы на рынке Израиля</strong> я выстроила прямой и быстрый процесс: вы работаете лично со мной без переплат и кабальных контрактов.
+            Полная сборка одностраничного сайта, подготовка креативов, подключение пикселей и запуск первых рекламных кампаний занимают <strong class="text-navy-900">3–5 рабочих дней</strong> после получения ваших материалов и ответов на короткую анкету.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 8: Final CTA & Lead Form (30/70 Vertical Split) -->
-  <section id="contact" class="border-t border-beige-border">
+  <!-- Section 7: Approved Lead Form Section (#contact / #lead-form) — 30/70 Vertical Split -->
+  <section id="contact" class="border-b border-beige-border">
     <div class="grid lg:grid-cols-12">
       <!-- Left ~33% (4 of 12 cols): Deep Navy CTA Panel -->
       <div class="lg:col-span-4 relative bg-navy-grid text-white py-14 sm:py-20 px-5 sm:px-8 lg:pl-12 xl:pl-16 lg:pr-8 flex flex-col justify-center overflow-hidden">
-        <!-- Decorative Glowing Coral Upward Arrow PNG Bottom-Right -->
         <img
           src="./growth-arrow.png"
           alt=""
@@ -1062,31 +851,26 @@
             Готовы запустить рекламу без переплат агентствам?
           </h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7">
-            Напишите мне напрямую в WhatsApp или оставьте заявку в форме рядом. Разберём вашу задачу, подскажем оптимальную площадку и подготовим план запуска.
+            Оставьте контакты в форме рядом — разберём вашу задачу, подскажем оптимальную площадку и подготовим план запуска.
           </p>
 
           <a
-            href="https://wa.me/972559575910"
-            data-wa-message="Здравствуйте, Гизем! Хочу обсудить запуск рекламы в Израиле."
-            data-wa-source="Footer Split WhatsApp"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="js-whatsapp-btn inline-flex items-center justify-center gap-2.5 bg-coral-500 hover:bg-coral-600 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5 w-full sm:w-auto mb-6"
+            href="#lead-form"
+            onclick="scrollToLeadForm(event)"
+            class="inline-flex items-center justify-center gap-2 bg-coral-500 hover:bg-coral-600 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg shadow-coral-500/25 transition-all hover:-translate-y-0.5 w-full sm:w-auto mb-6"
           >
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.184-1.359a9.923 9.923 0 0 0 4.847 1.258h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.903 9.903 0 0 0 12.031 2zm5.82 14.285c-.246.691-1.434 1.32-1.992 1.402-.508.078-1.152.109-1.859-.117-.43-.137-.98-.32-1.688-.625-2.973-1.285-4.914-4.277-5.063-4.477-.148-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.594-.371.793-.371.199 0 .398.004.57.012.184.008.43-.07.672.512.246.594.84 2.055.914 2.203.074.148.125.32.023.52-.102.199-.152.32-.301.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.645-.074.176-.199.742-.867.941-1.164.199-.297.398-.246.672-.148.273.102 1.734.816 2.031.965.297.148.496.223.57.348.074.125.074.719-.172 1.41z"/></svg>
-            Написать в WhatsApp
+            <span>Оставить заявку</span>
+            <span aria-hidden="true">→</span>
           </a>
 
-          <div class="bg-navy-800/80 border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-slate-300 space-y-1.5">
-            <p><strong class="text-white">Прямой номер:</strong> +972 55-957-5910</p>
-            <p>Отвечаю лично на русском, иврите и английском — без ботов и менеджеров по продажам.</p>
+          <div class="bg-navy-800/80 border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-slate-300">
+            <p><strong class="text-white">Личный подход:</strong> отвечаю лично на русском, иврите и английском — без ботов и менеджеров по продажам.</p>
           </div>
         </div>
       </div>
 
-      <!-- Right ~67% (8 of 12 cols): Warm Cream-Beige Area with Lead Form Card -->
+      <!-- Right ~67% (8 of 12 cols): Warm Beige Area with Approved Lead Form Card -->
       <div class="lg:col-span-8 relative bg-beige-grid py-14 sm:py-20 px-4 sm:px-8 lg:px-14 flex items-center justify-center overflow-hidden">
-        <!-- Subtle Target Graphic Accent Behind Form -->
         <img
           src="./target-graphic.png"
           alt=""
@@ -1097,11 +881,11 @@
 
         <div class="w-full max-w-xl bg-beige-card border border-beige-border rounded-3xl p-6 sm:p-9 editorial-card relative z-10">
           <h3 class="font-display text-2xl font-extrabold text-navy-900 mb-2">Оставить заявку на разбор или запуск</h3>
-          <p class="text-sm text-navy-900/70 mb-6">Заполните короткую форму — я свяжусь с вами в WhatsApp в ближайшее время.</p>
+          <p class="text-sm text-navy-900/70 mb-6">Заполните короткую форму — я свяжусь с вами в ближайшее время.</p>
 
           <form id="lead-form" class="space-y-4">
             <div>
-              <label for="name" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Имя</label>
+              <label for="name" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Имя *</label>
               <input
                 type="text"
                 id="name"
@@ -1112,37 +896,55 @@
               />
             </div>
 
-            <div>
-              <label for="phone" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Телефон / WhatsApp</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="05X-XXX-XXXX"
-                required
-                class="w-full px-4 py-3.5 rounded-xl bg-beige-base border border-beige-border text-navy-900 placeholder-navy-900/40 text-sm focus:outline-none focus:border-coral-500"
-              />
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Телефон / WhatsApp *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="05X-XXX-XXXX"
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl bg-beige-base border border-beige-border text-navy-900 placeholder-navy-900/40 text-sm focus:outline-none focus:border-coral-500"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  required
+                  class="w-full px-4 py-3.5 rounded-xl bg-beige-base border border-beige-border text-navy-900 placeholder-navy-900/40 text-sm focus:outline-none focus:border-coral-500"
+                />
+              </div>
             </div>
 
             <div>
-              <label for="package" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Выбор пакета</label>
+              <label for="package" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">
+                Пакет услуг <span class="font-normal normal-case text-navy-900/50">(не обязательно)</span>
+              </label>
               <select
                 id="package"
                 name="package"
                 class="w-full px-4 py-3.5 rounded-xl bg-beige-base border border-beige-border text-navy-900 text-sm font-medium focus:outline-none focus:border-coral-500"
               >
-                <option value="Бесплатный экспресс-разбор (15 мин)">Бесплатный разбор (15 мин)</option>
-                <option value="Разбор и план старта — 500 ₪">Разбор 500 ₪</option>
-                <option value="Easy Start + месяц сопровождения — 1 000 ₪" selected>Easy Start 1 000 ₪</option>
-                <option value="Ежемесячное ведение рекламы — 1 500 ₪ / мес">Ведение 1 500 ₪/мес</option>
+                <option value="Пока не определился" selected>Пока не определился</option>
+                <option value="Easy Start — 1 000 ₪">Easy Start 1 000 ₪</option>
+                <option value="Check & Plan — 500 ₪">Check & Plan 500 ₪</option>
+                <option value="Ведение — 1 500 ₪/мес">Ведение 1 500 ₪/мес</option>
               </select>
             </div>
 
             <div>
-              <label for="details" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">Описание проекта</label>
+              <label for="note" class="block text-xs font-bold uppercase tracking-wide text-navy-900/80 mb-1.5">
+                Коротко о проекте <span class="font-normal normal-case text-navy-900/50">(не обязательно)</span>
+              </label>
               <textarea
-                id="details"
-                name="details"
+                id="note"
+                name="note"
                 rows="3"
                 placeholder="Например: салон красоты в Тель-Авиве, онлайн-курс, вебинар или продажа билетов..."
                 class="w-full px-4 py-3.5 rounded-xl bg-beige-base border border-beige-border text-navy-900 placeholder-navy-900/40 text-sm focus:outline-none focus:border-coral-500 resize-y"
@@ -1157,19 +959,10 @@
               Отправить заявку
             </button>
 
-            <!-- Success Panel with Instant WhatsApp Fallback -->
+            <!-- Success Panel -->
             <div id="result-panel" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-4 mt-4">
               <h4 class="text-emerald-900 font-bold text-base mb-1">Заявка принята!</h4>
-              <p id="result-summary" class="text-emerald-800 text-xs sm:text-sm leading-relaxed mb-3"></p>
-              <a
-                id="result-wa-link"
-                href="https://wa.me/972559575910"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
-              >
-                Отправить детали сразу в WhatsApp →
-              </a>
+              <p id="result-summary" class="text-emerald-800 text-xs sm:text-sm leading-relaxed"></p>
             </div>
           </form>
         </div>
@@ -1178,7 +971,7 @@
   </section>
 
   <!-- Deep Navy Footer -->
-  <footer class="bg-navy-950 text-slate-300 py-9 border-t border-navy-800 text-xs sm:text-sm">
+  <footer class="bg-navy-950 text-slate-300 py-9 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
         <div class="flex items-center gap-2.5">
@@ -1201,12 +994,23 @@
     </div>
   </footer>
 
+  <!-- Mobile Sticky Bottom CTA Bar (Routes to #lead-form, NO WhatsApp) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-beige-base/95 backdrop-blur-md border-t border-beige-border p-3 shadow-lg">
+    <a
+      href="#lead-form"
+      onclick="scrollToLeadForm(event)"
+      class="w-full flex items-center justify-center bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-coral-500/25"
+    >
+      Оставить заявку
+    </a>
+  </div>
+
   <!-- Privacy Policy Modal -->
   <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm items-center justify-center p-4" onclick="closePrivacy(event)">
     <div class="bg-beige-card border border-beige-border rounded-2xl max-w-lg w-full p-6 sm:p-7 text-navy-900 shadow-2xl">
       <h3 class="font-display text-xl font-extrabold text-navy-900 mb-3">Политика конфиденциальности Ozzo Ads</h3>
       <p class="text-sm text-navy-900/80 leading-relaxed mb-3">
-        Мы уважаем вашу конфиденциальность. Контактные данные (имя, телефон/WhatsApp и детали вашего проекта), которые вы отправляете через форму на сайте, используются исключительно для связи с вами по вопросам маркетингового разбора и настройки рекламы.
+        Мы уважаем вашу конфиденциальность. Контактные данные (имя, телефон/WhatsApp, email и детали вашего проекта), которые вы отправляете через форму на сайте, используются исключительно для связи с вами по вопросам маркетингового разбора и настройки рекламы.
       </p>
       <p class="text-sm text-navy-900/80 leading-relaxed mb-5">
         Данные не передаются третьим лицам и не используются для спам-рассылок. На сайте применяются инструменты аналитики (Meta Pixel и Microsoft Clarity) для улучшения удобства страницы и оценки эффективности рекламы.
@@ -1217,7 +1021,7 @@
     </div>
   </div>
 
-  <!-- Configuration, WhatsApp Auto-Links, Meta Pixel Events & Make.com Webhook -->
+  <!-- Scripts: Header WhatsApp Tracking, Smooth Form Routing, FAQ & Make.com Webhook -->
   <script>
     const CONFIG = {
       whatsappNumber: '972559575910',
@@ -1226,49 +1030,59 @@
       clarityId: 'zszcjmd5kk'
     };
 
-    // Автоматическая настройка всех кнопок WhatsApp и трекинг события Contact
+    // Configure ONLY Header WhatsApp Button + Meta Pixel Contact Event
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.js-whatsapp-btn').forEach((btn) => {
-        const message = btn.getAttribute('data-wa-message') || 'Здравствуйте, Гизем! Хочу обсудить запуск рекламы в Израиле.';
-        const source = btn.getAttribute('data-wa-source') || 'WhatsApp CTA';
-        btn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-        btn.addEventListener('click', () => {
+      const headerWaBtn = document.getElementById('header-whatsapp-btn');
+      if (headerWaBtn) {
+        const message = 'Здравствуйте, Гизем! Хочу обсудить запуск рекламы и лендинга в Израиле.';
+        headerWaBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        headerWaBtn.addEventListener('click', () => {
           if (typeof fbq === 'function') {
-            fbq('track', 'Contact', { content_name: source });
+            fbq('track', 'Contact', { content_name: 'Header WhatsApp' });
           }
           if (typeof clarity === 'function') {
-            clarity('set', 'whatsapp_click', source);
+            clarity('set', 'whatsapp_click', 'Header WhatsApp');
           }
         });
-      });
+      }
     });
 
-    // Выбор тарифа и плавный переход к форме заявки
+    // Smooth scroll to #lead-form and focus Name input
+    function scrollToLeadForm(e) {
+      if (e) e.preventDefault();
+      const formEl = document.getElementById('lead-form');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('name');
+          if (nameInput) nameInput.focus();
+        }, 450);
+      }
+    }
+
+    // Select Pricing Tier and smooth scroll to #lead-form
     function selectPackageAndScroll(packageLabel) {
       if (typeof fbq === 'function') {
         fbq('track', 'InitiateCheckout', { content_name: packageLabel });
-        fbq('track', 'Contact', { content_name: packageLabel });
       }
       if (typeof clarity === 'function') {
         clarity('set', 'package_selected', packageLabel);
       }
 
       const pkgSelect = document.getElementById('package');
-      for (let i = 0; i < pkgSelect.options.length; i++) {
-        if (pkgSelect.options[i].value === packageLabel) {
-          pkgSelect.selectedIndex = i;
-          break;
+      if (pkgSelect) {
+        for (let i = 0; i < pkgSelect.options.length; i++) {
+          if (pkgSelect.options[i].value === packageLabel) {
+            pkgSelect.selectedIndex = i;
+            break;
+          }
         }
       }
 
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        document.getElementById('name').focus();
-      }, 400);
+      scrollToLeadForm();
     }
 
-    // Аккордеон FAQ
+    // FAQ Accordion
     function toggleFaq(index) {
       const body = document.getElementById(`faq-body-${index}`);
       const icon = document.getElementById(`faq-icon-${index}`);
@@ -1277,7 +1091,7 @@
       icon.textContent = isHidden ? '−' : '+';
     }
 
-    // Модальное окно политики конфиденциальности
+    // Privacy Policy Modal
     function openPrivacy() {
       const modal = document.getElementById('privacy-modal');
       modal.classList.remove('hidden');
@@ -1291,16 +1105,17 @@
       }
     }
 
-    // Отправка заявки в Make.com + трекинг события Lead в Meta Pixel
+    // Submit Lead Form via POST to Make.com + Meta Pixel Lead Event
     document.getElementById('lead-form').addEventListener('submit', async function(e) {
       e.preventDefault();
 
       const submitBtn = document.getElementById('submit-btn');
       const name = document.getElementById('name').value.trim();
       const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
       const selectedPackage = document.getElementById('package').value;
-      const details = document.getElementById('details').value.trim();
-      const taskSummary = details ? `${selectedPackage} — ${details}` : selectedPackage;
+      const note = document.getElementById('note').value.trim();
+      const taskSummary = note ? `${selectedPackage} — ${note}` : selectedPackage;
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправка...';
@@ -1313,7 +1128,9 @@
             body: JSON.stringify({
               name,
               phone,
-              email: 'Форма на сайте (WhatsApp)',
+              email,
+              package: selectedPackage,
+              note,
               task: taskSummary
             })
           });
@@ -1326,12 +1143,8 @@
         fbq('track', 'Lead', { content_name: taskSummary });
       }
 
-      const waText = `Здравствуйте, Гизем! Меня зовут ${name}. Пакет: ${selectedPackage}.${details ? ' Проект: ' + details : ''} Мой телефон: ${phone}`;
-      const resultWaLink = document.getElementById('result-wa-link');
-      resultWaLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
-
       document.getElementById('result-summary').textContent =
-        `Спасибо, ${name}! Заявка принята, я свяжусь с вами по номеру ${phone}. Если хотите начать прямо сейчас — нажмите кнопку ниже, чтобы отправить детали в WhatsApp:`;
+        `Спасибо, ${name}! Заявка принята, я свяжусь с вами по номеру ${phone} или на почту ${email} в ближайшее время.`;
       document.getElementById('result-panel').classList.remove('hidden');
       document.getElementById('lead-form').reset();
 
